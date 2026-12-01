@@ -6,7 +6,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["ldebortoli"]
 
   spec.summary = "RBS signatures for redis-rb"
-  spec.description = "Complete generated RBS signatures for the public and auxiliary APIs of redis-rb 5.4."
+  spec.description = "Complete generated RBS signatures for the public and auxiliary APIs of redis-rb 6.1."
   spec.homepage = "https://github.com/ldebortoli/redis-rbs"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
@@ -21,5 +21,5 @@ Gem::Specification.new do |spec|
     "source_code_uri" => spec.homepage
   }
 
-  spec.add_runtime_dependency "redis", ">= 5.4.0", "< 5.5"
+  spec.add_runtime_dependency "redis", ">= 6.1.1", "< 6.2"
 end

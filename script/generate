@@ -7,8 +7,8 @@ require "open3"
 require "rbconfig"
 require "yaml"
 
-ROOT = File.expand_path("..", __dir__)
-REDIS = Gem::Specification.find_by_name("redis", ">= 5.4.0", "< 5.5")
+GENERATOR_ROOT = File.expand_path("..", __dir__)
+REDIS = Gem::Specification.find_by_name("redis", ">= 6.1.1", "< 6.2")
 SOURCE_ROOT = REDIS.full_gem_path
 SOURCE_FILES = Dir[File.join(SOURCE_ROOT, "lib/**/*.rb")].sort.freeze
 RETURN_OVERRIDES = {
@@ -19,6 +19,10 @@ RETURN_OVERRIDES = {
   "getex" => "String?",
   "getrange" => "String",
   "getset" => "String?",
+  "geopos" => "Array[::Redis::geo_coordinates?]",
+  "georadius" => "(::Redis::geo_search_reply | Integer)",
+  "georadiusbymember" => "(::Redis::geo_search_reply | Integer)",
+  "geosearch" => "::Redis::geo_search_reply",
   "hget" => "String?",
   "lindex" => "String?",
   "randomkey" => "String?",
@@ -123,7 +127,7 @@ def enrich(prototype)
     end
     next if line.lstrip.start_with?("#")
 
-    if (method_match = line.match(/^\s*def\s+(?:self\.)?([^: ]+):/))
+    if (method_match = line.match(/^\s*def\s+(?:self\??\.)?([^: ]+):/))
       params.each do |name, type|
         names = [name, name.sub(/\A_+/, "")].uniq
         names.each do |candidate|
@@ -154,24 +158,31 @@ def enrich(prototype)
   output.join.gsub(/\n{3,}/, "\n\n")
 end
 
-rbs_executable = Gem.bin_path("rbs", "rbs")
-stdout, stderr, status = Open3.capture3(RbConfig.ruby, rbs_executable, "prototype", "rb", *SOURCE_FILES)
-raise "rbs prototype failed:\n#{stderr}" unless status.success?
+def generate_prototype(sources)
+  rbs_executable = Gem.bin_path("rbs", "rbs")
+  stdout, stderr, status = Open3.capture3(RbConfig.ruby, rbs_executable, "prototype", "rb", *sources)
+  raise "rbs prototype failed:\n#{stderr}" unless status.success?
 
-signature = enrich(stdout)
+  stdout
+end
+
+signature = enrich(generate_prototype(SOURCE_FILES))
 signature = signature.gsub("class Client < ::RedisClient", "class Client")
+signature = signature.gsub(/^([ \t]*include )Enumerable$/, '\1Enumerable[untyped]')
 signature = signature.sub("class Redis\n", <<~RBS)
   # Generated from redis #{REDIS.version}. Do not edit by hand.
   class Redis
     type key = String | Symbol
+    type geo_coordinates = [String | Float, String | Float]
+    type geo_search_reply = Array[String | Array[String | Float | Integer | geo_coordinates]]
     type scalar = nil | bool | Integer | Float | String | Symbol
     type reply = scalar | Array[reply] | Hash[scalar, reply]
 RBS
 
-signature_root = File.join(ROOT, "sig")
+signature_root = File.join(GENERATOR_ROOT, "sig")
 FileUtils.rm_rf(signature_root)
 FileUtils.mkdir_p(signature_root)
-File.write(File.join(signature_root, "redis.rbs"), signature, mode: "w:UTF-8")
+File.binwrite(File.join(signature_root, "redis.rbs"), signature)
 
 source_methods = SOURCE_FILES.sum do |path|
   File.read(path).scan(/^\s*def\s+(?:self\.)?[^\s(]+/).length
@@ -188,7 +199,7 @@ coverage = {
   "signature_method_declarations" => signature_methods,
   "typed_return_declarations" => typed_returns
 }
-FileUtils.mkdir_p(File.join(ROOT, "data"))
-File.write(File.join(ROOT, "data/coverage.yml"), YAML.dump(coverage), mode: "w:UTF-8")
+FileUtils.mkdir_p(File.join(GENERATOR_ROOT, "data"))
+File.binwrite(File.join(GENERATOR_ROOT, "data/coverage.yml"), YAML.dump(coverage))
 
 puts "Generated #{signature_methods} method declarations from #{source_methods} Redis definitions; #{typed_returns} have non-untyped returns"

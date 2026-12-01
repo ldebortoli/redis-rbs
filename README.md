@@ -2,13 +2,13 @@
 
 Generated RBS signatures for [`redis-rb`](https://github.com/redis/redis-rb).
 
-Version `0.1.x` targets `redis >= 5.4.0, < 5.5`. It covers the concrete client, command modules, pipelines, futures, subscriptions, distributed support and auxiliary classes shipped by Redis 5.4.1. The older community signature collection for Redis 4.2 was used only as historical reference because Redis 5.x has a different client architecture and API surface.
+Version `0.2.x` targets `redis >= 6.1.1, < 6.2` and covers the client, command modules, pipelines, futures, subscriptions, distributed support and auxiliary classes in Redis 6.1.1. Use `0.1.0` for Redis 5.4. The Redis Ruby client uses RESP3 by default and can be configured for RESP2. The signatures represent both reply types where geospatial coordinates differ. Availability of newer commands depends on the Redis server version.
 
 ## Installation
 
 ```ruby
-gem "redis", "~> 5.4.1"
-gem "redis-rbs", "~> 0.1.0", require: false
+gem "redis", "~> 6.1.1"
+gem "redis-rbs", "~> 0.2.0", require: false
 ```
 
 RBS, Steep and compatible editors discover the `.rbs` files from the installed gem's `sig/` directory. This gem adds no runtime behavior and never opens a Redis connection by itself.
@@ -20,9 +20,12 @@ The generator runs RBS's Ruby prototype over every file shipped in `redis` and e
 ```sh
 bundle install
 bundle exec rake generate
-bundle exec rake
+bundle exec rake test   # deterministic tests
+bundle exec rake        # tests, 100% generator coverage, and rbs validate
 bundle exec rake build
 ```
+
+The coverage gate measures the generator's lines, branches and methods. The shipped gem contains RBS declarations and no Ruby runtime code. The tests check all generated declarations against the source.
 
 Generated signatures are committed; consumers do not need the generator or network access.
 

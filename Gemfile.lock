@@ -1,8 +1,8 @@
 PATH
   remote: .
   specs:
-    redis-rbs (0.1.0)
-      redis (>= 5.4.0, < 5.5)
+    redis-rbs (0.2.0)
+      redis (>= 6.1.1, < 6.2)
 
 GEM
   remote: https://rubygems.org/
@@ -16,9 +16,9 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
-    redis-client (0.30.0)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     tsort (0.2.0)
 
