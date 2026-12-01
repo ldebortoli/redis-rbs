@@ -5,7 +5,7 @@ require "yaml"
 
 describe "generated signature coverage" do
   before do
-    @redis_root = Gem::Specification.find_by_name("redis", ">= 6.1.1", "< 6.2").full_gem_path
+    @redis_root = Gem.loaded_specs.fetch("redis").full_gem_path
     @signature = File.read(File.join(ROOT, "sig/redis.rbs"))
   end
 
@@ -21,7 +21,7 @@ describe "generated signature coverage" do
   it "records a complete reproducible source-to-signature count" do
     coverage = YAML.safe_load_file(File.join(ROOT, "data/coverage.yml"))
 
-    _(coverage.fetch("redis_version")).must_equal("6.1.1")
+    _(coverage.fetch("redis_version")).must_equal(CLIENT_VERSION.to_s)
     _(coverage.fetch("signature_method_declarations")).must_equal coverage.fetch("source_method_definitions")
     _(coverage.fetch("typed_return_declarations")).must_be :>, 0
   end
@@ -32,7 +32,11 @@ describe "generated signature coverage" do
     _(@signature).must_match(/def geosearch: .* -> ::Redis::geo_search_reply$/)
     _(@signature).must_match(/def georadius: .* -> \(::Redis::geo_search_reply \| Integer\)$/)
     _(@signature).must_match(/def ft_search: .* -> Search::SearchResult$/)
-    _(@signature).must_match(/def sexpire: .* -> Array\[Integer\]$/)
+    if CLIENT_VERSION >= Gem::Version.new("6.1.0")
+      _(@signature).must_match(/def sexpire: .* -> Array\[Integer\]$/)
+    else
+      _(@signature).wont_include("def sexpire:")
+    end
   end
 
   it "keeps representative command returns precise" do

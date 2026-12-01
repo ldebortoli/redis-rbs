@@ -2,13 +2,24 @@
 
 Generated RBS signatures for [`redis-rb`](https://github.com/redis/redis-rb).
 
-Version `0.2.x` targets `redis >= 6.1.1, < 6.2` and covers the client, command modules, pipelines, futures, subscriptions, distributed support and auxiliary classes in Redis 6.1.1. Use `0.1.0` for Redis 5.4. The Redis Ruby client uses RESP3 by default and can be configured for RESP2. The signatures represent both reply types where geospatial coordinates differ. Availability of newer commands depends on the Redis server version.
+The installed client determines which signatures you need.
+
+| `redis` | `redis-rbs` |
+| --- | --- |
+| `>= 6.1.1, < 6.2` | `0.2.0` |
+| `6.1.0` | `0.1.2` |
+| `>= 6.0.0, < 6.1` | `0.1.1` |
+| `>= 5.4.0, < 5.5` | `0.1.0` |
+
+The Redis 6 client defaults to RESP3. The signatures cover both types of geospatial reply when the protocol changes the return value. Availability of newer commands depends on the server version.
 
 ## Installation
 
+Choose the client range for your application. Bundler can resolve the matching signatures for that range. For example, with Redis 6.1.1:
+
 ```ruby
 gem "redis", "~> 6.1.1"
-gem "redis-rbs", "~> 0.2.0", require: false
+gem "redis-rbs", require: false
 ```
 
 RBS, Steep and compatible editors discover the `.rbs` files from the installed gem's `sig/` directory. This gem adds no runtime behavior and never opens a Redis connection by itself.
@@ -26,6 +37,8 @@ bundle exec rake build
 ```
 
 The coverage gate measures the generator's lines, branches and methods. The shipped gem contains RBS declarations and no Ruby runtime code. The tests check all generated declarations against the source.
+
+Use the same commands from `compat/6.0` or `compat/6.1.0` to build and validate those packages with their own lockfiles. The release workflow selects the package that matches the version tag.
 
 Generated signatures are committed; consumers do not need the generator or network access.
 

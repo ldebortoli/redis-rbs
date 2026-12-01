@@ -5,4 +5,6 @@ require_relative "coverage_helper" if ENV["RBS_GENERATOR_COVERAGE"] == "1"
 require "minitest/autorun"
 require "redis"
 
-ROOT = File.expand_path("..", __dir__)
+ROOT = Bundler.root.to_s
+
+CLIENT_VERSION = Gem.loaded_specs.fetch("redis").version

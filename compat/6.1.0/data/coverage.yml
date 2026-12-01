@@ -1,0 +1,6 @@
+---
+redis_version: 6.1.0
+source_files: 48
+source_method_definitions: 1112
+signature_method_declarations: 1112
+typed_return_declarations: 601
