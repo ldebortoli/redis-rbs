@@ -5,12 +5,12 @@ require "rake/testtask"
 
 desc "Regenerate signatures from the installed redis gem"
 task :generate do
-  ruby "script/generate"
+  ruby File.join(__dir__, "script/generate")
 end
 
 Rake::TestTask.new do |task|
-  task.libs << "test"
-  task.pattern = "test/**/*_test.rb"
+  task.libs << File.join(__dir__, "test")
+  task.pattern = File.join(__dir__, "test/**/*_test.rb")
 end
 
 desc "Validate every generated RBS declaration"

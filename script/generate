@@ -7,8 +7,8 @@ require "open3"
 require "rbconfig"
 require "yaml"
 
-GENERATOR_ROOT = File.expand_path("..", __dir__)
-REDIS = Gem::Specification.find_by_name("redis", ">= 6.1.1", "< 6.2")
+GENERATOR_ROOT = Bundler.root.to_s
+REDIS = Gem.loaded_specs.fetch("redis")
 SOURCE_ROOT = REDIS.full_gem_path
 SOURCE_FILES = Dir[File.join(SOURCE_ROOT, "lib/**/*.rb")].sort.freeze
 RETURN_OVERRIDES = {

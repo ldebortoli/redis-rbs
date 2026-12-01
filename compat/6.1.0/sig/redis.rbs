@@ -1,0 +1,3430 @@
+# Generated from redis 6.1.0. Do not edit by hand.
+class Redis
+  type key = String | Symbol
+  type geo_coordinates = [String | Float, String | Float]
+  type geo_search_reply = Array[String | Array[String | Float | Integer | geo_coordinates]]
+  type scalar = nil | bool | Integer | Float | String | Symbol
+  type reply = scalar | Array[reply] | Hash[scalar, reply]
+  @monitor: untyped
+
+  @options: untyped
+
+  @inherit_socket: untyped
+
+  @himport_auto_prepare: untyped
+
+  @himport_fieldsets: untyped
+
+  @subscription_client: untyped
+
+  @client: untyped
+
+  BASE_PATH: untyped
+
+  Deprecated: untyped
+
+  attr_accessor self.silence_deprecations: untyped
+
+  attr_accessor self.raise_deprecations: untyped
+
+  def self.deprecate!: (untyped message) -> (untyped | nil)
+
+  module Connection
+    def self.drivers: () -> ::Array[untyped]
+  end
+
+  include Commands
+
+  SERVER_URL_OPTIONS: ::Array[:url | :host | :port | :path]
+
+  def initialize: (?::Hash[untyped, untyped] options) -> void
+
+  def without_reconnect: () { (?) -> untyped } -> untyped
+
+  def connected?: () -> bool
+
+  def close: () -> nil
+
+  alias disconnect! close
+
+  def with: () { (untyped) -> untyped } -> untyped
+
+  def _client: () -> untyped
+
+  def pipelined: (?exception: bool) { (untyped) -> untyped } -> untyped
+
+  def id: () -> untyped
+
+  def inspect: () -> ::String
+
+  def dup: (**untyped option_overrides) -> untyped
+
+  def connection: () -> { host: untyped, port: untyped, db: untyped, id: untyped, location: ::String }
+
+  def himport_prepare: (untyped fieldset_name, *untyped fields) -> untyped
+
+  def himport_set: (untyped key, untyped fieldset_name, *untyped values) -> untyped
+
+  def himport_discard: (untyped fieldset_name) -> untyped
+
+  def himport_discard_all: () -> untyped
+
+  private
+
+  def build_client: () -> untyped
+
+  def initialize_client: (untyped options) -> untyped
+
+  def synchronize: () { (untyped) -> untyped } -> untyped
+
+  def send_command: (untyped command) { (?) -> untyped } -> untyped
+
+  def send_blocking_command: (untyped command, untyped timeout) { (?) -> untyped } -> untyped
+
+  def with_protocol_fallback: () { () -> untyped } -> untyped
+
+  def _subscription: (untyped method, untyped timeout, untyped channels, untyped block) -> untyped
+end
+
+class Redis
+  class Client
+    @inherit_socket: untyped
+
+    ERROR_MAPPING: ::Hash[untyped, untyped]
+
+    def self.config: (?protocol: ::Integer, **untyped kwargs) -> untyped
+
+    def self.sentinel: (?protocol: ::Integer, **untyped kwargs) -> untyped
+
+    def self.translate_error!: (untyped error, ?mapping: untyped) -> untyped
+
+    def self.resp3_unsupported?: (untyped error) -> (true | untyped)
+
+    private
+
+    def self.translate_error_class: (untyped error_class, ?mapping: untyped) -> untyped
+
+    public
+
+    def id: () -> untyped
+
+    def server_url: () -> untyped
+
+    def timeout: () -> untyped
+
+    def db: () -> untyped
+
+    def protocol: () -> untyped
+
+    def host: () -> (untyped | nil)
+
+    def port: () -> (untyped | nil)
+
+    def path: () -> untyped
+
+    def username: () -> untyped
+
+    def password: () -> untyped
+
+    def call_v: (untyped command) { (?) -> untyped } -> untyped
+
+    def blocking_call_v: (untyped timeout, untyped command) { (?) -> untyped } -> untyped
+
+    def pipelined: (?exception: bool) -> untyped
+
+    def multi: (?watch: untyped?) -> untyped
+
+    def inherit_socket!: () -> untyped
+  end
+end
+
+class Redis
+  module Commands
+    include Arrays
+
+    include Bitmaps
+
+    include Bless
+
+    include Cluster
+
+    include Connection
+
+    include Geo
+
+    include Hashes
+
+    include HyperLogLog
+
+    include Keys
+
+    include Lists
+
+    include Json
+
+    include Pubsub
+
+    include Scripting
+
+    include Search
+
+    include Server
+
+    include Sets
+
+    include SortedSets
+
+    include Streams
+
+    include Strings
+
+    include Transactions
+
+    include VectorSets
+
+    Boolify: untyped
+
+    BoolifyBoolean: untyped
+
+    BoolifySet: untyped
+
+    Hashify: untyped
+
+    Pairify: untyped
+
+    Floatify: untyped
+
+    FloatifyArray: untyped
+
+    FloatifyPair: untyped
+
+    FloatifyPairs: untyped
+
+    HashifyArrayInfo: untyped
+
+    HashifyVectorEmbeddingRaw: untyped
+
+    HashifyVectorScores: untyped
+
+    HashifyVectorScoresWithAttribs: untyped
+
+    HashifyVectorLinksWithScores: untyped
+
+    HashifyInfo: untyped
+
+    HashifyStreams: untyped
+
+    EMPTY_STREAM_RESPONSE: ::Array[nil]
+
+    HashifyStreamEntries: untyped
+
+    HashifyStreamAutoclaim: untyped
+
+    HashifyStreamAutoclaimJustId: untyped
+
+    HashifyStreamPendings: untyped
+
+    HashifyStreamPendingDetails: untyped
+
+    HashifyClusterNodeInfo: untyped
+
+    HashifyClusterSlots: untyped
+
+    HashifyClusterNodes: untyped
+
+    HashifyClusterSlaves: untyped
+
+    HashifyClusterSlotStats: untyped
+
+    HashifyHotkeys: untyped
+
+    HashifyFunctionList: untyped
+
+    HashifyFunctionStats: untyped
+
+    Noop: untyped
+
+    def call: (*untyped command) { (?) -> untyped } -> untyped
+
+    def sentinel: (String subcommand, *Array[String] args) -> (Array[String] | Hash[String, String] | String)
+
+    private
+
+    def method_missing: (*untyped command) -> untyped
+  end
+end
+
+class Redis
+  module Commands
+    module Arrays
+      def arset: (String key, Integer index, *String values) -> Integer
+
+      def arget: (String key, Integer index) -> (String | nil)
+
+      def armset: (String key, *untyped pairs) -> Integer
+
+      def armget: (String key, *(Integer | Array[Integer]) indices) -> Array[(String | nil)]
+
+      def argetrange: (String key, Integer start, Integer stop) -> Array[(String | nil)]
+
+      def arlen: (String key) -> Integer
+
+      def arcount: (String key) -> Integer
+
+      def ardel: (String key, *(Integer | Array[Integer]) indices) -> Integer
+
+      def ardelrange: (String key, *(Integer | Array[Integer]) ranges) -> Integer
+
+      def arinsert: (String key, *String values) -> Integer
+
+      def arseek: (String key, Integer index) -> bool
+
+      def arnext: (String key) -> (Integer | nil)
+
+      def arlastitems: (String key, Integer count, ?rev: bool) -> Array[String]
+
+      def arring: (String key, Integer size, *String values) -> Integer
+
+      def arscan: (String key, Integer start, Integer stop, ?limit: Integer?) -> untyped
+
+      def argrep: (String key, (Integer | String) start, (Integer | String) stop, ?exact: (String | Array[String])?, ?match: (String | Array[String])?, ?glob: (String | Array[String])?, ?re: (String | Array[String])?, ?logic: Symbol?, ?limit: Integer?, ?with_values: bool?, ?nocase: bool?) -> (Array[Integer] | Array[untyped])
+
+      def arop: (String key, Integer start, Integer stop, (Symbol | String) operation, ?value: String?) -> (Float | Integer | nil)
+
+      def arinfo: (String key, ?full: bool) -> Hash[String, (Integer | Float)]
+
+      private
+
+      def argrep_bound: (untyped index) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Bitmaps
+      def setbit: (String key, Integer offset, Integer value) -> Integer
+
+      def getbit: (String key, Integer offset) -> Integer
+
+      def bitcount: (String key, ?::Integer start, ?::Integer stop, ?scale: (String | Symbol)?) -> Integer
+
+      def bitop: (String operation, String destkey, *(String | Array[String]) keys) -> Integer
+
+      def bitpos: (String key, Integer bit, ?Integer start, ?Integer stop, ?scale: (String | Symbol)?) -> Integer
+
+      def bitrangeintarray: (String key, Integer start, Integer stop, ?scale: (String | Symbol)?, ?limit: Integer?, ?zeros: bool) -> Array[Integer]
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Bless
+      def bless_get: (String key) -> Array[String]
+
+      def bless_set: (String key, String flag) -> bool
+
+      def bless_clear: (String key, String flag) -> bool
+
+      def bless_scan: ((String | Integer) cursor, String flag, ?count: untyped?) -> untyped
+
+      def bless_scan_each: (String flag, **Hash[untyped, untyped] options) ?{ (?) -> untyped } -> Enumerator[untyped, untyped]
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Cluster
+      def cluster: (untyped subcommand, *untyped args) -> untyped
+
+      def asking: () -> String
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Connection
+      def auth: (*Array[String] args) -> String
+
+      def ping: (?String message) -> String
+
+      def echo: (String value) -> String
+
+      def select: (Integer db) -> String
+
+      def quit: () -> String
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Geo
+      def geoadd: (String key, *Array[untyped] member, ?nx: bool, ?xx: bool, ?ch: bool) -> Integer
+
+      def geohash: (String key, (String | Array[String]) member) -> Array[(String | nil)]
+
+      def georadius: (*Array[untyped] args, **untyped geoptions) -> (::Redis::geo_search_reply | Integer)
+
+      def georadiusbymember: (*Array[untyped] args, **untyped geoptions) -> (::Redis::geo_search_reply | Integer)
+
+      def geopos: (String key, (String | Array[String]) member) -> Array[::Redis::geo_coordinates?]
+
+      def geosearch: (String key, ?frommember: String?, ?fromlonlat: untyped?, ?byradius: untyped?, ?bybox: untyped?, ?sort: ("asc" | "desc")?, ?count: Integer?, ?count_any: bool, ?withcoord: bool, ?withdist: bool, ?withhash: bool) -> ::Redis::geo_search_reply
+
+      def geosearchstore: (String destination, String source, ?frommember: String?, ?fromlonlat: untyped?, ?byradius: untyped?, ?bybox: untyped?, ?sort: ("asc" | "desc")?, ?count: Integer?, ?count_any: bool, ?storedist: bool) -> Integer
+
+      def geodist: (untyped key, untyped member1, untyped member2, ?::String unit) -> (String | nil)
+
+      private
+
+      def _geoarguments: (*untyped args, ?options: untyped?, ?sort: untyped?, ?count: untyped?, ?count_any: bool) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Hashes
+      def hlen: (String key) -> Integer
+
+      def hset: (String key, *(Array[String] | Hash[String, String]) attrs) -> (0 | untyped)
+
+      def hsetnx: (String key, String field, String value) -> bool
+
+      def hmset: (String key, *Array[String] attrs) -> String
+
+      def mapped_hmset: (String key, Hash[untyped, untyped] hash) -> String
+
+      def hget: (String key, String field) -> String?
+
+      def hmget: (String key, *Array[String] fields) { (?) -> untyped } -> Array[String]
+
+      def mapped_hmget: (String key, *Array[String] fields) -> Hash[untyped, untyped]
+
+      def hrandfield: (String key, ?Integer count, ?withvalues: bool, ?with_values: untyped) -> (nil | String | Array[String] | Array[[String, Float]])
+
+      def hdel: (String key, *untyped fields) -> Integer
+
+      def hgetdel: (String key, *Array[String] fields) -> Array[(String | nil)]
+
+      def hgetex: (String key, *Array[String] fields, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?persist: bool) -> Array[(String | nil)]
+
+      def hsetex: (String key, *(Array[String] | Hash[String, String]) attrs, ?fnx: untyped?, ?fxx: untyped?, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?keepttl: bool) -> Integer
+
+      def hexists: (String key, String field) -> bool
+
+      def hincrby: (String key, String field, Integer increment) -> Integer
+
+      def hincrbyfloat: (String key, String field, Float increment) -> Float
+
+      def hkeys: (String key) -> Array[String]
+
+      def hvals: (String key) -> Array[String]
+
+      def hgetall: (String key) -> Hash[String, String]
+
+      def hscan: (untyped key, (String | Integer) cursor, **Hash[untyped, untyped] options) -> (String | Array[[String, String]] | Array[String])
+
+      def hscan_each: (untyped key, **Hash[untyped, untyped] options) ?{ (?) -> untyped } -> Enumerator[untyped, untyped]
+
+      def hexpire: (String key, Integer ttl, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def httl: (String key, *Array[String] fields) -> Array[Integer]
+
+      def hpexpire: (String key, Integer ttl, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def hpttl: (String key, *Array[String] fields) -> Array[Integer]
+
+      def hexpireat: (String key, Integer unix_time_seconds, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def hpexpireat: (String key, Integer unix_time_milliseconds, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def hexpiretime: (String key, *Array[String] fields) -> Array[Integer]
+
+      def hpexpiretime: (String key, *Array[String] fields) -> Array[Integer]
+
+      def hpersist: (String key, *Array[String] fields) -> Array[Integer]
+
+      def himport_prepare: (String fieldset_name, *(String | Array[String]) fields) -> String
+
+      def himport_set: (String key, String fieldset_name, *(String | Array[String]) values) -> String
+
+      def himport_discard: (String fieldset_name) -> Integer
+
+      def himport_discard_all: () -> Integer
+
+      private
+
+      def hash_field_expiration_condition: (untyped nx, untyped xx, untyped gt, untyped lt) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module HyperLogLog
+      def pfadd: (String key, (String | Array[String]) member) -> bool
+
+      def pfcount: (*(String | Array[String]) keys) -> Integer
+
+      def pfmerge: (String dest_key, *(String | Array[String]) source_key) -> bool
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Keys
+      def scan: ((String | Integer) cursor, **Hash[untyped, untyped] options) -> (String | Array[String])
+
+      def scan_each: (**Hash[untyped, untyped] options) ?{ (?) -> untyped } -> Enumerator[untyped, untyped]
+
+      def persist: (String key) -> bool
+
+      def expire: (String key, Integer seconds, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> bool
+
+      def expireat: (String key, Integer unix_time, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> bool
+
+      def expiretime: (String key) -> Integer
+
+      def ttl: (String key) -> Integer
+
+      def pexpire: (String key, Integer milliseconds, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> bool
+
+      def pexpireat: (String key, Integer ms_unix_time, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> bool
+
+      def pexpiretime: (String key) -> Integer
+
+      def pttl: (String key) -> Integer
+
+      def dump: (String key) -> String?
+
+      def restore: (String key, String ttl, String serialized_value, ?replace: untyped?) -> String
+
+      def migrate: ((String | Array[String]) key, Hash[untyped, untyped] options) -> String
+
+      def del: (*(String | Array[String]) keys) -> (0 | untyped)
+
+      def unlink: (*(String | Array[String]) keys) -> (0 | untyped)
+
+      def exists: (*(String | Array[String]) keys) -> Integer
+
+      def exists?: (*(String | Array[String]) keys) -> bool
+
+      def keys: (?::String pattern) -> Array[String]
+
+      def move: (String key, Integer db) -> bool
+
+      def copy: (String source, String destination, ?db: Integer?, ?replace: bool) -> bool
+
+      def object: (*untyped args) -> untyped
+
+      def randomkey: () -> String?
+
+      def rename: (String old_name, String new_name) -> String
+
+      def renamenx: (String old_name, String new_name) -> bool
+
+      def sort: (String key, ?by: untyped?, ?limit: untyped?, ?get: untyped?, ?order: untyped?, ?store: untyped?) -> (Array[String] | Array[Array[String]] | Integer)
+
+      def sort_ro: (String key, ?by: untyped?, ?limit: untyped?, ?get: untyped?, ?order: untyped?) -> (Array[String] | Array[Array[String]])
+
+      def type: (String key) -> String
+
+      private
+
+      def _sort: (untyped command, untyped key, by: untyped, limit: untyped, get: untyped, order: untyped, ?store: untyped?) -> untyped
+
+      def _scan: (untyped command, untyped cursor, untyped args, ?match: untyped?, ?count: untyped?, ?type: untyped?, ?novalues: bool) { (?) -> untyped } -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Lists
+      def llen: (String key) -> Integer
+
+      def lmove: (String source, String destination, (String | Symbol) where_source, (String | Symbol) where_destination) -> (nil | String)
+
+      def lmovem: (String source, String destination, (String | Symbol) where_source, (String | Symbol) where_destination, ?count: Integer?, ?exactly: Integer?, ?order: (String | Symbol)?) -> (nil | Array[String])
+
+      def blmovem: (String source, String destination, (String | Symbol) where_source, (String | Symbol) where_destination, ?timeout: ::Integer, ?count: Integer?, ?exactly: Integer?, ?order: (String | Symbol)?) -> (nil | Array[String])
+
+      def blmove: (String source, String destination, (String | Symbol) where_source, (String | Symbol) where_destination, ?timeout: ::Integer) -> (nil | String)
+
+      def lpush: (String key, (String | Array[String]) value) -> Integer
+
+      def lpushx: (String key, String value) -> Integer
+
+      def rpush: (String key, (String | Array[String]) value) -> Integer
+
+      def rpushx: (String key, String value) -> Integer
+
+      def lpop: (String key, ?Integer count) -> (nil | String | Array[String])
+
+      def rpop: (String key, ?Integer count) -> (nil | String | Array[String])
+
+      def rpoplpush: (String source, String destination) -> (nil | String)
+
+      def blpop: (*untyped args) -> (nil | [String, String])
+
+      def brpop: (*untyped args) -> (nil | [String, String])
+
+      def brpoplpush: (String source, String destination, ?timeout: ::Integer) -> (nil | String)
+
+      def blmpop: (untyped timeout, *untyped keys, ?modifier: ::String, ?count: untyped?) -> Array[(String | Array[(String | Float)])]
+
+      def lmpop: (*untyped keys, ?modifier: ::String, ?count: untyped?) -> Array[(String | Array[(String | Float)])]
+
+      def lindex: (String key, Integer index) -> String?
+
+      def linsert: (String key, (String | Symbol) where, String pivot, String value) -> Integer
+
+      def lrange: (String key, Integer start, Integer stop) -> Array[String]
+
+      def lrem: (String key, Integer count, String value) -> Integer
+
+      def lset: (String key, Integer index, String value) -> String
+
+      def ltrim: (String key, Integer start, Integer stop) -> String
+
+      private
+
+      def _bpop: (untyped cmd, untyped args) { (?) -> untyped } -> untyped
+
+      def _movem_amount_args: (untyped count, untyped exactly, untyped order) -> untyped
+
+      def _normalize_move_wheres: (untyped where_source, untyped where_destination) -> ::Array[untyped]
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Json
+      JSON_SET_FPHA_TYPES: ::Array["BF16" | "FP16" | "FP32" | "FP64"]
+
+      NumincrbyNormalize: untyped
+
+      TypeNormalize: untyped
+
+      def json_set: (String key, String path, untyped value, ?nx: bool, ?xx: bool, ?raw: bool, ?fpha: (String | Symbol)?) -> (bool | String)
+
+      def json_get: (String key, *Array[String] paths, ?raw: bool) -> untyped
+
+      def json_mset: (*Array[untyped] args, ?raw: bool) -> String
+
+      def json_mget: (*Array[String] keys, String path, ?raw: bool) -> Array[untyped]
+
+      def json_del: (String key, ?String path) -> Integer
+
+      def json_forget: (String key, ?String path) -> Integer
+
+      def json_clear: (String key, ?String path) -> Integer
+
+      def json_merge: (String key, String path, untyped value, ?raw: bool) -> String
+
+      def json_arrappend: (String key, String path, *Array[untyped] values, ?raw: bool) -> (Array[Integer] | Integer)
+
+      def json_arrindex: (String key, String path, untyped value, ?start: Integer?, ?stop: Integer?, ?raw: bool) -> (Array[Integer] | Integer)
+
+      def json_arrinsert: (String key, String path, Integer index, *Array[untyped] values, ?raw: bool) -> (Array[Integer] | Integer)
+
+      def json_arrlen: (String key, ?String path) -> (Array[Integer] | Integer | nil)
+
+      def json_arrpop: (String key, ?String path, ?Integer index, ?raw: bool) -> untyped
+
+      def json_arrtrim: (String key, String path, Integer start, Integer stop) -> (Array[Integer] | Integer)
+
+      def json_numincrby: (String key, String path, Numeric number) -> (Array[Numeric] | Numeric | nil)
+
+      def json_type: (String key, ?String path) -> (Array[String] | String | nil)
+
+      def json_objkeys: (String key, ?String path) -> Array[untyped]
+
+      def json_objlen: (String key, ?String path) -> (Array[Integer] | Integer | nil)
+
+      def json_strlen: (String key, ?String path) -> (Array[Integer] | Integer | nil)
+
+      def json_strappend: (String key, String path, String value, ?raw: bool) -> (Array[Integer] | Integer | nil)
+
+      def json_toggle: (String key, String path) -> untyped
+
+      def json_debug_memory: (String key, ?String path) -> (Array[Integer] | Integer)
+
+      private
+
+      def json_path?: (untyped path) -> bool
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class AggregateRequest
+        @query: untyped
+
+        @with_cursor: untyped
+
+        @cursor_count: untyped
+
+        @cursor_max_idle: untyped
+
+        @dialect: untyped
+
+        @steps: untyped
+
+        @add_scores: untyped
+
+        def initialize: (?::String query, ?with_cursor: bool, ?cursor_count: untyped?, ?cursor_max_idle: untyped?, ?dialect: untyped) -> void
+
+        def group_by: (untyped fields, *untyped reducers) -> self
+
+        def sort_by: (*untyped sort_by_fields, ?max: untyped?) -> self
+
+        def apply: (untyped expressions) -> self
+
+        def limit: (untyped offset, untyped num) -> self
+
+        def filter: (untyped expression) -> self
+
+        def load: (*untyped fields) -> self
+
+        def add_scores: (?add_scores: bool) -> self
+
+        def dialect: (untyped dialect_version) -> self
+
+        def to_redis_args: () -> Array[untyped]
+      end
+
+      class Asc
+        @name: untyped
+
+        @order: untyped
+
+        attr_reader name: untyped
+
+        attr_reader order: untyped
+
+        def initialize: (untyped name) -> void
+      end
+
+      class Desc
+        @name: untyped
+
+        @order: untyped
+
+        attr_reader name: untyped
+
+        attr_reader order: untyped
+
+        def initialize: (untyped name) -> void
+      end
+
+      class Reducers
+        @name: untyped
+
+        @args: untyped
+
+        @alias_name: untyped
+
+        def self.count: (?alias_name: untyped?) -> Reducers
+
+        def self.count_distinct: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.count_distinctish: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.sum: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.min: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.max: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.avg: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.stddev: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.quantile: (untyped property, untyped quantile, ?alias_name: untyped?) -> Reducers
+
+        def self.tolist: (untyped property, ?alias_name: untyped?) -> Reducers
+
+        def self.first_value: (untyped property, ?alias_name: untyped?, ?sort_by: untyped?, ?sort_order: untyped?) -> Reducers
+
+        def self.random_sample: (untyped property, untyped sample_size, ?alias_name: untyped?) -> Reducers
+
+        def self.collect: (fields: untyped, ?distinct: bool, ?sort_by: untyped?, ?limit: untyped?, ?alias_name: untyped?) -> Reducers
+
+        def self.collect_fields_tokens: (untyped fields) -> (::Array["FIELDS" | "*"] | untyped)
+
+        def self.collect_sortby_tokens: (untyped sort_by) -> (::Array[untyped] | untyped)
+
+        attr_reader name: untyped
+
+        attr_reader args: untyped
+
+        attr_reader alias_name: untyped
+
+        def initialize: (untyped name, *untyped args, ?alias_name: untyped?) -> void
+
+        def as: (untyped alias_name) -> self
+      end
+
+      class Cursor
+        @cid: untyped
+
+        @count: untyped
+
+        attr_accessor cid: untyped
+
+        attr_accessor count: untyped
+
+        def initialize: (untyped cid) -> void
+
+        def build_args: () -> Array[String]
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      DEFAULT_DIALECT: 2
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class Field
+        @name: untyped
+
+        @type: untyped
+
+        @query: untyped
+
+        @options: untyped
+
+        @alias_name: untyped
+
+        attr_reader name: untyped
+
+        attr_reader type: untyped
+
+        attr_reader options: untyped
+
+        attr_reader alias_name: untyped
+
+        attr_accessor query: untyped
+
+        def initialize: ((String | Symbol) name, Symbol type, ?(Query | nil) query, **untyped options) -> void
+
+        def to_args: () -> Array[untyped]
+      end
+
+      class TagField < Field
+        def initialize: ((String | Symbol) name, ?(Query | nil) query, **untyped options) -> void
+
+        def eq: (String value) -> Query
+      end
+
+      class TextField < Field
+        def initialize: ((String | Symbol) name, ?(Query | nil) query, **untyped options) -> void
+
+        def to_args: () -> Array[untyped]
+
+        def match: (String pattern, ?raw: bool) -> Query
+      end
+
+      class NumericField < Field
+        def initialize: ((String | Symbol) name, ?(Query | nil) query, **untyped options) -> void
+
+        def gt: (Numeric value) -> Query
+
+        def lt: (Numeric value) -> Query
+
+        def between: (Numeric min, Numeric max) -> Query
+      end
+
+      class GeoField < Field
+        def initialize: ((String | Symbol) name, ?(Query | nil) query, **untyped options) -> void
+      end
+
+      class GeoShapeField < Field
+        @coord_system: untyped
+
+        FLAT: "FLAT"
+
+        SPHERICAL: "SPHERICAL"
+
+        def initialize: ((String | Symbol) name, ?(String | nil) coord_system, **untyped options) -> void
+
+        def to_args: () -> Array[untyped]
+      end
+
+      class VectorField < Field
+        @algorithm: untyped
+
+        @attributes: untyped
+
+        attr_reader algorithm: untyped
+
+        attr_reader attributes: untyped
+
+        def initialize: ((String | Symbol) name, (String | Symbol) algorithm, ?::Hash[untyped, untyped] attributes, **untyped options) -> void
+
+        def add_attribute: ((String | Symbol) key, untyped value) -> untyped
+
+        def to_args: () -> Array[untyped]
+
+        def args: () -> Array[untyped]
+
+        private
+
+        def field_args: () -> untyped
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class HybridSearchQuery
+        @query_string: untyped
+
+        @scorer: untyped
+
+        @yield_score_as: untyped
+
+        attr_reader query_string: untyped
+
+        def initialize: (untyped query_string, ?scorer: untyped?, ?yield_score_as: untyped?) -> void
+
+        def scorer: (untyped scorer) -> self
+
+        def yield_score_as: (untyped alias_name) -> self
+
+        def args: () -> Array[untyped]
+      end
+
+      class HybridVsimQuery
+        @vector_field: untyped
+
+        @vector_data: untyped
+
+        @vsim_method_params: untyped
+
+        @filter: untyped
+
+        @yield_score_as: untyped
+
+        attr_reader vector_field: untyped
+
+        attr_reader vector_data: untyped
+
+        def initialize: (vector_field_name: untyped, vector_data: untyped, ?vsim_search_method: untyped?, ?vsim_search_method_params: untyped?, ?filter: untyped?, ?yield_score_as: untyped?) -> void
+
+        def vsim_method_params: (untyped method, **untyped kwargs) -> self
+
+        def filter: (untyped flt) -> self
+
+        def yield_score_as: (untyped alias_name) -> self
+
+        def args: () -> Array[untyped]
+      end
+
+      class HybridQuery
+        @search_query: untyped
+
+        @vector_similarity_query: untyped
+
+        def initialize: (untyped search_query, untyped vector_similarity_query) -> void
+
+        def args: () -> Array[untyped]
+      end
+
+      module CombinationMethods
+        RRF: "RRF"
+
+        LINEAR: "LINEAR"
+      end
+
+      module VectorSearchMethods
+        KNN: "KNN"
+
+        RANGE: "RANGE"
+      end
+
+      class CombineResultsMethod
+        @method: untyped
+
+        @kwargs: untyped
+
+        def initialize: (untyped method, **untyped kwargs) -> void
+
+        def args: () -> Array[String]
+
+        def self.rrf: (?window: untyped?, ?constant: untyped?) -> CombineResultsMethod
+
+        def self.linear: (?alpha: untyped?, ?beta: untyped?) -> CombineResultsMethod
+      end
+
+      class HybridFilter
+        @args: untyped
+
+        attr_reader args: untyped
+
+        def initialize: (untyped conditions) -> void
+      end
+
+      class HybridPostProcessingConfig
+        @load_statements: untyped
+
+        @apply_statements: untyped
+
+        @groupby_statements: untyped
+
+        @sortby_fields: untyped
+
+        @filter: untyped
+
+        @limit: untyped
+
+        def initialize: () -> void
+
+        def load: (*untyped fields) -> self
+
+        def group_by: (untyped fields, *untyped reducers) -> self
+
+        def apply: (**untyped kwexpr) -> self
+
+        def sort_by: (*untyped sortby_fields) -> self
+
+        def filter: (untyped flt) -> self
+
+        def limit: (untyped offset, untyped num) -> self
+
+        def build_args: () -> Array[untyped]
+      end
+
+      class HybridCursorQuery
+        @count: untyped
+
+        @max_idle: untyped
+
+        def initialize: (?count: ::Integer, ?max_idle: ::Integer) -> void
+
+        def build_args: () -> Array[String]
+      end
+
+      class SortbyField
+        @args: untyped
+
+        attr_reader args: untyped
+
+        def initialize: (untyped field, ?asc: bool) -> void
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class Index
+        @redis: untyped
+
+        @name: untyped
+
+        @prefix: untyped
+
+        @schema: untyped
+
+        @storage_type: untyped
+
+        @stopwords: untyped
+
+        attr_reader name: untyped
+
+        attr_reader prefix: untyped
+
+        def initialize: (untyped redis, untyped name, untyped schema, untyped storage_type, ?prefix: untyped?, ?stopwords: untyped?) -> void
+
+        def self.create: (untyped redis, untyped name, untyped schema, untyped storage_type, ?prefix: untyped?, ?stopwords: untyped?, ?skip_initial_scan: bool, **untyped options) -> Index
+
+        def self.key_prefix: (untyped prefix, untyped definition) -> (untyped | ::String | nil)
+
+        def self.resolve_storage_type: (untyped storage_type, untyped definition) -> untyped
+
+        def add: (untyped doc_id, **untyped fields) -> (Integer | String)
+
+        def search: (?untyped? query, ?query_params: untyped?, ?params: untyped?, ?dialect: untyped?, ?nocontent: untyped?, ?verbatim: untyped?, ?no_stopwords: untyped?, ?with_scores: untyped?, ?with_payloads: untyped?, ?slop: untyped?, ?in_order: untyped?, ?language: untyped?, ?return_fields: untyped?, ?summarize: untyped?, ?highlight: untyped?, ?sort_by: untyped?, ?asc: untyped?, ?scorer: untyped?, ?explain_score: untyped?) ?{ (?) -> untyped } -> SearchResult
+
+        def info: () -> Hash[untyped, untyped]
+
+        def drop: (?delete_documents: bool) -> String
+
+        def aggregate: (untyped query, *untyped args) -> AggregateResult
+
+        def hybrid_search: (query: untyped, ?combine_method: untyped?, ?post_processing: untyped?, ?params_substitution: untyped?, ?timeout: untyped?, ?cursor: untyped?) -> Search::HybridResult
+
+        def explain: (untyped query) -> String
+
+        def alter: (untyped field_or_args) -> String
+
+        def spellcheck: (untyped query, ?distance: untyped?, ?include: untyped?, ?exclude: untyped?) -> Hash[String, Array[Hash[untyped, untyped]]]
+
+        def synupdate: (untyped group_id, *untyped terms, ?skip_initial_scan: bool) -> String
+
+        def syndump: () -> Hash[String, Array[String]]
+
+        def tagvals: (untyped field_name) -> Array[String]
+
+        def profile: (*untyped args) -> Array[untyped]
+
+        private
+
+        def json?: () -> bool
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      module IndexType
+        HASH: "HASH"
+
+        JSON: "JSON"
+      end
+
+      class IndexDefinition
+        @args: untyped
+
+        @index_type: untyped
+
+        @prefixes: untyped
+
+        attr_reader args: untyped
+
+        attr_reader prefixes: untyped
+
+        attr_reader index_type: untyped
+
+        def initialize: (?prefix: (Array[String] | String | nil), ?filter: (String | nil)?, ?language_field: (String | nil)?, ?language: (String | nil)?, ?score_field: (String | nil)?, ?score: ::Float, ?payload_field: (String | nil)?, ?index_type: (String | nil)?) -> void
+
+        private
+
+        def append_index_type: (untyped index_type) -> (untyped | untyped | untyped | nil)
+
+        def append_prefix: (untyped prefix) -> (untyped | nil)
+
+        def append_filter: (untyped filter) -> (untyped | nil)
+
+        def append_language: (untyped language_field, untyped language) -> untyped
+
+        def append_score: (untyped score_field, untyped score) -> untyped
+
+        def append_payload: (untyped payload_field) -> (untyped | nil)
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      def ft_create: (untyped index_name, untyped schema, ?untyped? storage_type, ?prefix: untyped?, ?stopwords: untyped?, ?max_text_fields: bool, ?skip_initial_scan: bool, ?definition: untyped?, ?temporary: untyped?, ?no_term_offsets: bool, ?no_highlight: bool, ?no_field_flags: bool, ?no_term_frequencies: bool, **untyped _options) -> String
+
+      def create_index: (untyped name, untyped schema, ?storage_type: ::String, ?prefix: untyped?, ?stopwords: untyped?, ?max_text_fields: bool, ?skip_initial_scan: bool, ?definition: untyped?, **untyped options) -> Search::Index
+
+      def ft_search: (untyped index_name, untyped query, **untyped options) -> Search::SearchResult
+
+      def ft_info: (untyped index_name) -> Hash[untyped, untyped]
+
+      def ft_dropindex: (untyped index_name, ?delete_documents: bool) -> String
+
+      def ft_aggregate: (untyped index_name, untyped query, *untyped args) -> Search::AggregateResult
+
+      def ft_explain: (untyped index_name, untyped query) -> String
+
+      def ft_alter: (untyped index_name, untyped field_or_args) -> String
+
+      def ft_cursor_read: (untyped index_name, untyped cursor_id) -> Search::AggregateResult
+
+      def ft_cursor_del: (untyped index_name, untyped cursor_id) -> String
+
+      def ft_profile: (untyped index_name, *untyped args) -> Array[untyped]
+
+      def ft_hybrid_search: (untyped index_name, query: untyped, ?combine_method: untyped?, ?post_processing: untyped?, ?params_substitution: untyped?, ?timeout: untyped?, ?cursor: untyped?, **untyped _options) -> Search::HybridResult
+
+      def ft_sugadd: (untyped key, untyped string, untyped score, ?::Hash[untyped, untyped] options) -> Integer
+
+      def ft_sugget: (untyped key, untyped prefix, ?::Hash[untyped, untyped] options) -> Array[String]
+
+      def ft_suglen: (untyped key) -> Integer
+
+      def ft_sugdel: (untyped key, untyped string) -> Integer
+
+      def ft_spellcheck: (untyped index_name, untyped query, ?distance: untyped?, ?include: untyped?, ?exclude: untyped?) -> Hash[String, Array[Hash[untyped, untyped]]]
+
+      def ft_synupdate: (untyped index_name, untyped group_id, *untyped terms, ?skip_initial_scan: bool) -> String
+
+      def ft_syndump: (untyped index_name) -> Hash[String, Array[String]]
+
+      def ft_tagvals: (untyped index_name, untyped field_name) -> Array[String]
+
+      def ft_aliasadd: (untyped alias_name, untyped index_name) -> String
+
+      def ft_aliasupdate: (untyped alias_name, untyped index_name) -> String
+
+      def ft_aliasdel: (untyped alias_name) -> String
+
+      def ft_aliaslist: (untyped index_name) -> Array[String]
+
+      def ft_dictadd: (untyped dict_name, *untyped terms) -> Integer
+
+      def ft_dictdel: (untyped dict_name, *untyped terms) -> Integer
+
+      def ft_dictdump: (untyped dict_name) -> Array[String]
+
+      def ft_config_set: (untyped option, untyped value) -> String
+
+      def ft_config_get: (untyped option) -> Hash[untyped, untyped]
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class Query
+        @base: untyped
+
+        @predicate_collection: untyped
+
+        @filters: untyped
+
+        @options: untyped
+
+        @return_fields: untyped
+
+        @return_fields_decode: untyped
+
+        @summarize_options: untyped
+
+        @highlight_options: untyped
+
+        @language: untyped
+
+        @verbatim: untyped
+
+        @no_stopwords: untyped
+
+        @with_payloads: untyped
+
+        @slop: untyped
+
+        @in_order: untyped
+
+        @no_content: untyped
+
+        @limit_ids: untyped
+
+        @geo_filters: untyped
+
+        @expander: untyped
+
+        @timeout: untyped
+
+        @limit_fields: untyped
+
+        attr_reader options: untyped
+
+        attr_reader return_fields_decode: untyped
+
+        attr_reader filters: untyped
+
+        attr_reader geo_filters: untyped
+
+        attr_accessor return_fields: untyped
+
+        attr_accessor highlight_options: untyped
+
+        attr_accessor summarize_options: untyped
+
+        def initialize: (?untyped? base) -> void
+
+        def self.build: () { (?) -> untyped } -> Query
+
+        def filter: (untyped field, untyped min, ?untyped? max) -> self
+
+        def geo_filter: (untyped field, untyped lon, untyped lat, untyped radius, ?::String unit) -> self
+
+        def limit_ids: (*untyped ids) -> self
+
+        def paging: (untyped offset, untyped limit) -> self
+
+        def sort_by: (untyped field, ?untyped? order, ?asc: bool) -> self
+
+        def return: (*untyped fields) -> self
+
+        def return_field: (untyped field, ?as_field: untyped?, ?decode_field: bool) -> self
+
+        def language: (untyped lang) -> self
+
+        def verbatim: () -> self
+
+        def expander: (untyped expander_name) -> self
+
+        def no_stopwords: () -> self
+
+        def with_scores: () -> self
+
+        def scorer: (untyped scorer_name) -> self
+
+        def with_payloads: () -> self
+
+        def slop: (untyped value) -> self
+
+        def in_order: () -> self
+
+        def timeout: (untyped milliseconds) -> self
+
+        def no_content: () -> self
+
+        def limit_fields: (*untyped fields) -> self
+
+        def highlight: (?fields: untyped?, ?tags: ::Array[untyped]) -> self
+
+        def summarize: (?fields: untyped?, ?separator: ::String, ?len: ::Integer, ?frags: ::Integer) -> self
+
+        def dialect: (untyped dialect_version) -> self
+
+        def explain_score: () -> self
+
+        def limit_ids_value: () -> untyped
+
+        def language_value: () -> untyped
+
+        def verbatim_value: () -> untyped
+
+        def no_stopwords_value: () -> untyped
+
+        def no_content_value: () -> untyped
+
+        def with_payloads_value: () -> untyped
+
+        def slop_value: () -> untyped
+
+        def in_order_value: () -> untyped
+
+        def timeout_value: () -> untyped
+
+        def limit_fields_value: () -> untyped
+
+        def expander_value: () -> untyped
+
+        def or_: () { (?) -> untyped } -> self
+
+        def and_: () { (?) -> untyped } -> self
+
+        def add_predicate: (untyped predicate) -> self
+
+        def new_collection: (untyped type) ?{ () -> untyped } -> self
+
+        def tag: (untyped field) -> TagField
+
+        def text: (untyped field) -> TextField
+
+        def numeric: (untyped field) -> NumericField
+
+        def to_redis_args: () -> Array[untyped]
+
+        def evaluate: () ?{ (?) -> untyped } -> untyped
+
+        private
+
+        def query_string: () -> untyped
+
+        def append_boolean_options: (untyped args) -> untyped
+
+        def append_scorer: (untyped args) -> (untyped | nil)
+
+        def append_with_scores: (untyped args) -> untyped
+
+        def append_limit_fields: (untyped args) -> (untyped | nil)
+
+        def append_limit_ids: (untyped args) -> (untyped | nil)
+
+        def append_filters: (untyped args) -> untyped
+
+        def coerce_filter_bound: (untyped value) -> untyped
+
+        def append_geo_filters: (untyped args) -> untyped
+
+        def append_return_fields: (untyped args) -> (untyped | nil)
+
+        def append_summarize_options: (untyped args) -> (untyped | nil)
+
+        def append_highlight_options: (untyped args) -> (untyped | nil)
+
+        def append_slop: (untyped args) -> (untyped | nil)
+
+        def append_timeout: (untyped args) -> (untyped | nil)
+
+        def append_language: (untyped args) -> (untyped | nil)
+
+        def append_expander: (untyped args) -> (untyped | nil)
+
+        def append_in_order: (untyped args) -> (untyped | nil)
+
+        def append_sort_by: (untyped args) -> (untyped | nil)
+
+        def append_limit: (untyped args) -> (untyped | nil)
+
+        def append_dialect: (untyped args) -> (untyped | nil)
+      end
+
+      class Predicate
+        @field: untyped
+
+        attr_reader field: untyped
+
+        TEXT_SPECIAL_CHARACTERS: ::Array["," | "." | "<" | ">" | "{" | "}" | "[" | "]" | "\"" | "'" | ":" | ";" | "!" | "@" | "#" | "$" | "%" | "^" | "&" | "*" | "(" | ")" | "-" | "+" | "=" | "~" | "|" | "/" | "\\"]
+
+        TAG_SPECIAL_CHARACTERS: untyped
+
+        TEXT_ESCAPE_PATTERN: untyped
+
+        TAG_ESCAPE_PATTERN: untyped
+
+        def initialize: (untyped field) -> void
+
+        def to_s: () -> String
+
+        private
+
+        def escape_text: (untyped value) -> untyped
+
+        def escape_tag: (untyped value) -> untyped
+      end
+
+      class TagEqualityPredicate < Predicate
+        @value: untyped
+
+        def initialize: (untyped field, untyped value) -> void
+
+        def to_s: () -> ::String
+      end
+
+      class TextMatchPredicate < Predicate
+        @pattern: untyped
+
+        @raw: untyped
+
+        def initialize: (untyped field, untyped pattern, ?raw: bool) -> void
+
+        def to_s: () -> ::String
+      end
+
+      class RangePredicate < Predicate
+        @min: untyped
+
+        @max: untyped
+
+        def initialize: (untyped field, untyped min, untyped max) -> void
+
+        def to_s: () -> ::String
+      end
+
+      class PredicateCollection
+        @type: untyped
+
+        @predicates: untyped
+
+        attr_reader type: untyped
+
+        attr_reader predicates: untyped
+
+        def initialize: (untyped type) -> void
+
+        def add: (untyped predicate) -> Array[untyped]
+
+        def to_s: () -> ::String
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class Document
+        @id: untyped
+
+        @attributes: untyped
+
+        @score: untyped
+
+        @payload: untyped
+
+        attr_reader id: untyped
+
+        attr_reader score: untyped
+
+        attr_reader payload: untyped
+
+        attr_reader attributes: untyped
+
+        def initialize: (untyped id, ?attributes: ::Hash[untyped, untyped], ?score: untyped?, ?payload: untyped?) -> void
+
+        def []: (untyped key) -> untyped
+
+        def key?: (untyped key) -> bool
+
+        def to_h: () -> Hash[String, untyped]
+
+        def ==: (untyped other) -> bool
+
+        alias eql? ==
+
+        def hash: () -> Integer
+      end
+
+      class SearchResult
+        @total: untyped
+
+        @documents: untyped
+
+        @warnings: untyped
+
+        include Enumerable[untyped]
+
+        attr_reader total: untyped
+
+        attr_reader documents: untyped
+
+        attr_reader warnings: untyped
+
+        def initialize: (untyped total, untyped documents, ?warnings: untyped) -> void
+
+        def each: () { (?) -> untyped } -> (Enumerator[untyped, untyped] | Array[Document])
+
+        def []: (untyped index) -> (Document | nil)
+
+        def size: () -> Integer
+
+        alias length size
+
+        def empty?: () -> bool
+      end
+
+      class AggregateResult
+        @rows: untyped
+
+        @cursor: untyped
+
+        include Enumerable[untyped]
+
+        attr_reader rows: untyped
+
+        attr_reader cursor: untyped
+
+        def initialize: (untyped rows, ?cursor: untyped?) -> void
+
+        def each: () { (?) -> untyped } -> (Enumerator[untyped, untyped] | Array[Hash[untyped, untyped]])
+
+        def []: (untyped index) -> (Hash[untyped, untyped] | nil)
+
+        def size: () -> Integer
+
+        alias length size
+
+        def empty?: () -> bool
+      end
+
+      class HybridResult
+        @rows: untyped
+
+        @total: untyped
+
+        @warnings: untyped
+
+        @execution_time: untyped
+
+        @search_cursor: untyped
+
+        @vsim_cursor: untyped
+
+        include Enumerable[untyped]
+
+        attr_reader rows: untyped
+
+        attr_reader total: untyped
+
+        attr_reader warnings: untyped
+
+        attr_reader execution_time: untyped
+
+        attr_reader search_cursor: untyped
+
+        attr_reader vsim_cursor: untyped
+
+        def initialize: (?rows: untyped, ?total: untyped?, ?warnings: untyped, ?execution_time: untyped?, ?search_cursor: untyped?, ?vsim_cursor: untyped?) -> void
+
+        def each: () { (?) -> untyped } -> (Enumerator[untyped, untyped] | Array[Hash[untyped, untyped]])
+
+        def []: (untyped index) -> (Hash[untyped, untyped] | nil)
+
+        def size: () -> Integer
+
+        alias length size
+
+        def empty?: () -> bool
+
+        def cursor?: () -> bool
+      end
+
+      module ResultParser
+        def self?.search: (untyped reply, ?with_scores: bool, ?with_payloads: bool, ?no_content: bool, ?decode_fields: ::Hash[untyped, untyped]) -> (SearchResult | nil)
+
+        def self?.search_resp2: (untyped reply, untyped with_scores, untyped with_payloads, untyped no_content, untyped decode_fields) -> SearchResult
+
+        def self?.search_resp3: (untyped reply, untyped decode_fields) -> SearchResult
+
+        def self?.aggregate: (untyped reply) -> (AggregateResult | nil)
+
+        def self?.normalize_aggregate_row: (untyped row) -> Hash[untyped, untyped]
+
+        def self?.hybrid: (untyped reply) -> (HybridResult | nil)
+
+        def self?.hashify_info: (untyped reply) -> (Hash[untyped, untyped] | nil)
+
+        def self?.config_get: (untyped reply) -> (Hash[untyped, untyped] | nil)
+
+        def self?.syndump: (untyped reply) -> untyped
+
+        def self?.spellcheck: (untyped reply) -> untyped
+
+        def self?.normalize_score: (untyped score) -> Hash[String, untyped]
+
+        def self?.hashify_fields: (untyped fields, untyped decode_fields) -> (::Hash[untyped, untyped] | untyped)
+
+        def self?.decode_value: (untyped value) -> untyped
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Search
+      class Schema
+        @fields: untyped
+
+        include Enumerable[untyped]
+
+        attr_reader fields: untyped
+
+        def initialize: (?Array[Field] fields) -> void
+
+        def field: ((String | Symbol) name) -> (Field | nil)
+
+        def each: () { (?) -> untyped } -> (Enumerator[untyped, untyped] | Array[Field])
+
+        def to_args: () -> Array[untyped]
+
+        def self.build: () { (?) -> untyped } -> Schema
+      end
+
+      class SchemaDefinition
+        @fields: untyped
+
+        attr_reader fields: untyped
+
+        def initialize: () -> void
+
+        def text_field: ((String | Symbol) name, **untyped options) -> Array[Field]
+
+        def numeric_field: ((String | Symbol) name, **untyped options) -> Array[Field]
+
+        def tag_field: ((String | Symbol) name, **untyped options) -> Array[Field]
+
+        def geo_field: ((String | Symbol) name, **untyped options) -> Array[Field]
+
+        def geoshape_field: ((String | Symbol) name, ?(String | nil) coord_system, **untyped options) -> Array[Field]
+
+        def vector_field: ((String | Symbol) name, (String | Symbol) algorithm, **Hash[untyped, untyped] attributes) ?{ (?) -> untyped } -> Array[Field]
+      end
+
+      class VectorFieldDefinition
+        @field: untyped
+
+        def initialize: (untyped field) -> void
+
+        def type: (untyped value) -> untyped
+
+        def dim: (untyped value) -> untyped
+
+        def distance_metric: (untyped value) -> untyped
+      end
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Pubsub
+      def publish: (untyped channel, untyped message) -> untyped
+
+      def subscribed?: () -> bool
+
+      def subscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+      def subscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+      def unsubscribe: (*untyped channels) -> untyped
+
+      def psubscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+      def psubscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+      def punsubscribe: (*untyped channels) -> untyped
+
+      def pubsub: (untyped subcommand, *untyped args) -> untyped
+
+      def spublish: (untyped channel, untyped message) -> untyped
+
+      def ssubscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+      def ssubscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+      def sunsubscribe: (*untyped channels) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Scripting
+      def script: (String subcommand, *Array[String] args) -> untyped
+
+      def eval: (*untyped args) -> untyped
+
+      def evalsha: (*untyped args) -> untyped
+
+      def function: ((String | Symbol) subcommand, *Array[String] args, **Hash[untyped, untyped] options) -> (String | Array[Hash[untyped, untyped]] | Hash[untyped, untyped])
+
+      def fcall: (*untyped args) -> untyped
+
+      def fcall_ro: (*untyped args) -> untyped
+
+      private
+
+      def _eval: (untyped cmd, untyped args) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Server
+      def bgrewriteaof: () -> String
+
+      def bgsave: () -> String
+
+      def config: (Symbol action, *untyped args) -> (String | Hash[untyped, untyped])
+
+      def client: ((String | Symbol) subcommand, *untyped args) -> (String | Hash[untyped, untyped])
+
+      def dbsize: () -> Integer
+
+      def flushall: (?Hash[untyped, untyped] options) -> String
+
+      def flushdb: (?Hash[untyped, untyped] options) -> String
+
+      def info: (*Array[(String | Symbol)] sections) -> Hash[String, String]
+
+      def lastsave: () -> Integer
+
+      def monitor: () { (untyped) -> untyped } -> untyped
+
+      def save: () -> String
+
+      def waitaof: (Integer numlocal, Integer numreplicas, Integer timeout) -> untyped
+
+      def hotkeys_start: (metrics: (Symbol | String | Array[(Symbol | String)]), ?count: (Integer | nil)?, ?duration: (Integer | nil)?, ?sample: (Integer | nil)?, ?slots: (Array[Integer] | nil)?) -> String
+
+      def hotkeys_get: () -> nil
+
+      def hotkeys_stop: () -> nil
+
+      def hotkeys_reset: () -> String
+
+      def shutdown: (?save: (bool | nil)?, ?now: bool, ?force: bool, ?abort: bool) -> String
+
+      def slaveof: (untyped host, untyped port) -> untyped
+
+      def slowlog: (String subcommand, ?Integer length) -> (Array[String] | Integer | String)
+
+      def sync: () -> untyped
+
+      def time: () -> Array[Integer]
+
+      def debug: (*untyped args) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Sets
+      def scard: (String key) -> Integer
+
+      def sadd: (String key, *untyped members) -> Integer
+
+      def sadd?: (String key, *untyped members) -> bool
+
+      def srem: (String key, *untyped members) -> Integer
+
+      def srem?: (String key, *untyped members) -> bool
+
+      def spop: (String key, ?Integer count) -> String
+
+      def srandmember: (String key, ?Integer count) -> String
+
+      def smove: (String source, String destination, String member) -> bool
+
+      def sismember: (String key, String member) -> bool
+
+      def smismember: (String key, *(String | Array[String]) members) -> Array[bool]
+
+      def smembers: (String key) -> Array[String]
+
+      def sdiff: (*(String | Array[String]) keys) -> Array[String]
+
+      def sdiffstore: (String destination, *(String | Array[String]) keys) -> Integer
+
+      def sdiffcard: (*(String | Array[String]) keys, ?limit: Integer?) -> Integer
+
+      def sinter: (*(String | Array[String]) keys) -> Array[String]
+
+      def sintercard: (*(String | Array[String]) keys, ?limit: Integer?) -> Integer
+
+      def sinterstore: (String destination, *(String | Array[String]) keys) -> Integer
+
+      def sunion: (*(String | Array[String]) keys) -> Array[String]
+
+      def sunionstore: (String destination, *(String | Array[String]) keys) -> Integer
+
+      def sunioncard: (*(String | Array[String]) keys, ?approx: bool, ?limit: Integer?) -> Integer
+
+      def sscan: (untyped key, (String | Integer) cursor, **Hash[untyped, untyped] options) -> (String | Array[String])
+
+      def sscan_each: (untyped key, **Hash[untyped, untyped] options) ?{ (?) -> untyped } -> Enumerator[untyped, untyped]
+
+      def sexpire: (String key, Integer ttl, *Array[String] members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def spexpire: (String key, Integer ttl, *Array[String] members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def sexpireat: (String key, Integer unix_time_seconds, *Array[String] members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def spexpireat: (String key, Integer unix_time_milliseconds, *Array[String] members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+      def sttl: (String key, *Array[String] members) -> Array[Integer]
+
+      def spttl: (String key, *Array[String] members) -> Array[Integer]
+
+      def sexpiretime: (String key, *Array[String] members) -> Array[Integer]
+
+      def spexpiretime: (String key, *Array[String] members) -> Array[Integer]
+
+      def spersist: (String key, *Array[String] members) -> Array[Integer]
+
+      def saddex: (String key, *Array[String] members, ?mnx: untyped?, ?mxx: untyped?, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?keepttl: bool) -> Integer
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module SortedSets
+      def zcard: (String key) -> Integer
+
+      def zadd: (String key, *([Float, String] | Array[[Float, String]]) args, ?nx: untyped?, ?xx: untyped?, ?lt: untyped?, ?gt: untyped?, ?ch: untyped?, ?incr: untyped?) -> (0 | untyped)
+
+      def zincrby: (String key, Float increment, String member) -> Float
+
+      def zrem: (String key, (String | Array[String]) member) -> (0 | untyped)
+
+      def zpopmax: (untyped key, ?untyped? count) -> Array[Array[(String | Float)]]
+
+      def zpopmin: (untyped key, ?untyped? count) -> Array[Array[(String | Float)]]
+
+      def bzmpop: (untyped timeout, *untyped keys, ?modifier: ::String, ?count: untyped?) -> Array[(String | Array[(String | Float)])]
+
+      def zmpop: (*untyped keys, ?modifier: ::String, ?count: untyped?) -> Array[(String | Array[(String | Float)])]
+
+      def zmove: (String source, String destination, ?modifier: String?, ?byscore: Array[(String | Numeric)]?, ?count: Integer?) -> untyped
+
+      def bzmove: (String source, String destination, ?timeout: ::Integer, ?modifier: ::String, ?count: Integer?) -> untyped
+
+      def zmovemember: (String source, String destination, (String | Array[String]) members, ?nx: bool?, ?xx: bool?) -> untyped
+
+      def bzpopmax: (*untyped args) -> nil
+
+      def bzpopmin: (*untyped args) -> nil
+
+      def zscore: (String key, String member) -> Float?
+
+      def zmscore: (String key, *(String | Array[String]) members) -> Array[Float]
+
+      def zrandmember: (String key, ?Integer count, ?withscores: bool, ?with_scores: untyped) -> (nil | String | Array[String] | Array[[String, Float]])
+
+      def zrange: (String key, Integer start, Integer stop, ?byscore: bool, ?by_score: untyped, ?bylex: bool, ?by_lex: untyped, ?rev: bool, ?limit: untyped?, ?withscores: bool, ?with_scores: untyped) -> (Array[String] | Array[[String, Float]])
+
+      def zrangestore: (untyped dest_key, untyped src_key, untyped start, untyped stop, ?byscore: bool, ?by_score: untyped, ?bylex: bool, ?by_lex: untyped, ?rev: bool, ?limit: untyped?) -> Integer
+
+      def zrevrange: (untyped key, untyped start, untyped stop, ?withscores: bool, ?with_scores: untyped) -> untyped
+
+      def zrank: (String key, String member, ?withscore: bool, ?with_score: untyped) -> (Integer | [Integer, Float] | nil)
+
+      def zrevrank: (String key, String member, ?withscore: bool, ?with_score: untyped) -> (Integer | [Integer, Float] | nil)
+
+      def zremrangebyrank: (String key, Integer start, Integer stop) -> Integer
+
+      def zlexcount: (String key, String min, String max) -> Integer
+
+      def zrangebylex: (String key, String min, String max, ?limit: untyped?) -> (Array[String] | Array[[String, Float]])
+
+      def zrevrangebylex: (untyped key, untyped max, untyped min, ?limit: untyped?) -> untyped
+
+      def zrangebyscore: (String key, String min, String max, ?withscores: bool, ?with_scores: untyped, ?limit: untyped?) -> (Array[String] | Array[[String, Float]])
+
+      def zrevrangebyscore: (untyped key, untyped max, untyped min, ?withscores: bool, ?with_scores: untyped, ?limit: untyped?) -> untyped
+
+      def zremrangebyscore: (String key, String min, String max) -> Integer
+
+      def zcount: (String key, String min, String max) -> Integer
+
+      def zinter: (*untyped args) -> (Array[String] | Array[[String, Float]])
+
+      def zintercard: (*(String | Array[String]) keys, ?limit: Integer?) -> Integer
+
+      def zinterstore: (*untyped args) -> Integer
+
+      def zunion: (*untyped args) -> (Array[String] | Array[[String, Float]])
+
+      def zunionstore: (*untyped args) -> Integer
+
+      def zdiff: (*(String | Array[String]) keys, ?with_scores: bool) -> (Array[String] | Array[[String, Float]])
+
+      def zdiffstore: (*untyped args) -> Integer
+
+      def zscan: (untyped key, (String | Integer) cursor, **Hash[untyped, untyped] options) -> (String | Array[[String, Float]])
+
+      def zscan_each: (untyped key, **Hash[untyped, untyped] options) ?{ (?) -> untyped } -> Enumerator[untyped, untyped]
+
+      private
+
+      def _zsets_operation: (untyped cmd, *untyped keys, ?weights: untyped?, ?aggregate: untyped?, ?with_scores: bool) -> untyped
+
+      def _zsets_operation_store: (untyped cmd, untyped destination, untyped keys, ?weights: untyped?, ?aggregate: untyped?) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Streams
+      def xinfo: (untyped subcommand, untyped key, ?untyped? group) -> Array[Hash[untyped, untyped]]
+
+      def xadd: (untyped key, untyped entry, ?approximate: untyped?, ?maxlen: untyped?, ?minid: untyped?, ?limit: untyped?, ?nomkstream: untyped?, ?id: ::String, ?policy: untyped?, ?idmp: untyped?, ?idmpauto: untyped?) -> String
+
+      def xtrim: (untyped key, untyped len_or_id, ?strategy: ::String, ?approximate: bool, ?limit: untyped?, ?policy: untyped?) -> Integer
+
+      def xdel: (untyped key, *untyped ids) -> Integer
+
+      def xdelex: (untyped key, *untyped ids, ?keepref: untyped?, ?delref: untyped?, ?acked: untyped?) -> Array[Integer]
+
+      def xrange: (untyped key, ?::String start, ?::String range_end, ?count: untyped?) -> Array[Array[(String | Hash[untyped, untyped])]]
+
+      def xrevrange: (untyped key, ?::String range_end, ?::String start, ?count: untyped?) -> Array[Array[(String | Hash[untyped, untyped])]]
+
+      def xlen: (untyped key) -> Integer
+
+      def xread: (untyped keys, untyped ids, ?count: untyped?, ?max_count: untyped?, ?max_size: untyped?, ?block: untyped?) -> Hash[String, Hash[String, Hash[untyped, untyped]]]
+
+      def xgroup: (untyped subcommand, untyped key, untyped group, ?untyped? id_or_consumer, ?mkstream: bool, ?entriesread: untyped?) -> Integer
+
+      def xsetid: (untyped key, untyped id, ?entriesadded: untyped?, ?maxdeletedid: untyped?) -> String
+
+      def xcfgset: (untyped key, ?duration: untyped?, ?maxsize: untyped?) -> String
+
+      def xreadgroup: (untyped group, untyped consumer, untyped keys, untyped ids, ?count: untyped?, ?max_count: untyped?, ?max_size: untyped?, ?block: untyped?, ?claim: untyped?, ?noack: untyped?) -> untyped
+
+      def xack: (untyped key, untyped group, *untyped ids) -> Integer
+
+      def xackdel: (untyped key, untyped group, *untyped ids, ?keepref: untyped?, ?delref: untyped?, ?acked: untyped?) -> Array[Integer]
+
+      def xnack: (untyped key, untyped group, untyped mode, *untyped ids, ?retrycount: untyped?, ?force: untyped?) -> Integer
+
+      def xclaim: (untyped key, untyped group, untyped consumer, untyped min_idle_time, *untyped ids, **untyped opts) -> Array[String]
+
+      def xautoclaim: (untyped key, untyped group, untyped consumer, untyped min_idle_time, untyped start, ?count: untyped?, ?justid: bool) -> Hash[untyped, untyped]
+
+      def xpending: (untyped key, untyped group, *untyped args, ?idle: untyped?) -> Array[Hash[untyped, untyped]]
+
+      private
+
+      def xstream_ref_policy_token: (untyped policy) -> untyped
+
+      def _xread: (untyped args, untyped keys, untyped ids, untyped blocking_timeout_msec) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Strings
+      def decr: (String key) -> Integer
+
+      def decrby: (String key, Integer decrement) -> Integer
+
+      def incr: (String key) -> Integer
+
+      def incrby: (String key, Integer increment) -> Integer
+
+      def incrbyfloat: (String key, Float increment) -> Float
+
+      def increx: (String key, ?by: (Integer | Float)?, ?lbound: (Integer | Float)?, ?ubound: (Integer | Float)?, ?saturate: bool?, ?ex: Integer?, ?px: Integer?, ?exat: Integer?, ?pxat: Integer?, ?persist: bool?, ?enx: bool?) -> untyped
+
+      def set: (String key, String value, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?nx: untyped?, ?xx: untyped?, ?ifeq: untyped?, ?ifne: untyped?, ?ifdeq: untyped?, ?ifdne: untyped?, ?keepttl: untyped?, ?get: untyped?) -> (String | bool)
+
+      def delex: (String key, ?ifeq: untyped?, ?ifne: untyped?, ?ifdeq: untyped?, ?ifdne: untyped?) -> Integer
+
+      def setex: (String key, Integer ttl, String value) -> String
+
+      def psetex: (String key, Integer ttl, String value) -> String
+
+      def setnx: (String key, String value) -> bool
+
+      def mset: (*Array[String] args) -> String
+
+      def mapped_mset: (Hash[untyped, untyped] hash) -> String
+
+      def msetnx: (*Array[String] args) -> bool
+
+      def mapped_msetnx: (Hash[untyped, untyped] hash) -> bool
+
+      def get: (String key) -> String?
+
+      def mget: (*Array[String] keys) { (?) -> untyped } -> Array[String]
+
+      def mapped_mget: (*Array[String] keys) -> Hash[untyped, untyped]
+
+      def setrange: (String key, Integer offset, String value) -> Integer
+
+      def getrange: (String key, Integer start, Integer stop) -> String
+
+      def append: (String key, String value) -> Integer
+
+      def getset: (String key, String value) -> String?
+
+      def getdel: (String key) -> String?
+
+      def getex: (String key, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?persist: bool) -> String?
+
+      def digest: (String key) -> (String | nil)
+
+      def strlen: (String key) -> Integer
+
+      def lcs: (String key1, String key2, ?len: bool, ?idx: bool, ?minmatchlen: untyped?, ?withmatchlen: bool) -> (String | Integer | Hash[untyped, untyped])
+
+      private
+
+      def increx_bound: (untyped name, untyped value, untyped float_mode) -> untyped
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module Transactions
+      def multi: () { (untyped) -> untyped } -> untyped
+
+      def watch: (*(String | Array[String]) keys) ?{ (untyped) -> untyped } -> String
+
+      def unwatch: () -> String
+
+      def exec: () -> untyped
+
+      def discard: () -> String
+    end
+  end
+end
+
+class Redis
+  module Commands
+    module VectorSets
+      def vadd: (String key, (Array[Numeric] | String) vector, String element, ?reduce: untyped?, ?cas: untyped?, ?quantization: untyped?, ?ef: untyped?, ?attributes: untyped?, ?m: untyped?) -> bool
+
+      def vcard: (String key) -> Integer
+
+      def vdim: (String key) -> Integer
+
+      def vemb: (String key, String element, ?raw: bool?) -> (Array[Float] | Hash[untyped, untyped] | nil)
+
+      def vlinks: (String key, String element, ?withscores: bool, ?with_scores: bool) -> (Array[Array[String]] | Array[Hash[untyped, untyped]] | nil)
+
+      def vsim: (String key, ?vector: untyped?, ?element: untyped?, ?withscores: bool, ?with_scores: untyped, ?withattribs: bool, ?with_attribs: untyped, ?raw: bool, ?count: untyped?, ?epsilon: untyped?, ?ef: untyped?, ?filter: untyped?, ?filter_ef: untyped?, ?truth: untyped?, ?nothread: untyped?) -> (Array[String] | Hash[untyped, untyped])
+
+      def vrem: (String key, String element) -> bool
+
+      def vismember: (String key, String element) -> bool
+
+      def vrandmember: (String key, ?Integer count) -> (String | Array[String] | nil)
+
+      def vrange: (String key, String start, String stop, ?Integer count) -> Array[String]
+
+      def vinfo: (String key) -> (Hash[untyped, untyped] | nil)
+
+      def vsetattr: (String key, String element, (Hash[untyped, untyped] | String | nil) attributes) -> bool
+
+      def vgetattr: (String key, String element, ?raw: bool) -> untyped
+    end
+  end
+end
+
+class Redis
+  class Distributed
+    @tag: untyped
+
+    @ring: untyped
+
+    @node_configs: untyped
+
+    @default_options: untyped
+
+    @himport_fieldsets: untyped
+
+    @subscribed_node: untyped
+
+    @watch_key: untyped
+
+    @released_watch_key: untyped
+
+    class CannotDistribute < RuntimeError
+      @command: untyped
+
+      def initialize: (untyped command) -> void
+
+      def message: () -> ::String
+    end
+
+    attr_reader ring: untyped
+
+    def initialize: (untyped node_configs, ?::Hash[untyped, untyped] options) -> void
+
+    def node_for: (untyped key) -> untyped
+
+    def nodes: () -> untyped
+
+    def add_node: (untyped options) -> untyped
+
+    def select: (untyped db) -> untyped
+
+    def ping: () -> untyped
+
+    def echo: (untyped value) -> untyped
+
+    def quit: () -> untyped
+
+    def close: () -> nil
+
+    def bgsave: () -> untyped
+
+    def dbsize: () -> untyped
+
+    def flushall: () -> untyped
+
+    def flushdb: () -> untyped
+
+    def info: (*untyped sections) -> untyped
+
+    def lastsave: () -> untyped
+
+    def monitor: () -> untyped
+
+    HOTKEYS_NOT_SUPPORTED: "HOTKEYS commands are not supported on Redis::Distributed: the tracking session is state of a single server. Call them on one node, e.g. distributed.nodes.first.hotkeys_start(...)."
+
+    def hotkeys_start: (**untyped) -> untyped
+
+    def hotkeys_get: () -> untyped
+
+    def hotkeys_stop: () -> untyped
+
+    def hotkeys_reset: () -> untyped
+
+    def save: () -> untyped
+
+    def waitaof: (untyped numlocal, untyped numreplicas, untyped timeout) -> untyped
+
+    def time: () -> untyped
+
+    def persist: (untyped key) -> untyped
+
+    def expire: (untyped key, untyped seconds, **untyped kwargs) -> untyped
+
+    def expireat: (untyped key, untyped unix_time, **untyped kwargs) -> untyped
+
+    def expiretime: (untyped key) -> untyped
+
+    def ttl: (untyped key) -> untyped
+
+    def pexpire: (untyped key, untyped milliseconds, **untyped kwarg) -> untyped
+
+    def pexpireat: (untyped key, untyped ms_unix_time, **untyped kwarg) -> untyped
+
+    def pexpiretime: (untyped key) -> untyped
+
+    def pttl: (untyped key) -> untyped
+
+    def dump: (untyped key) -> String?
+
+    def restore: (untyped key, untyped ttl, untyped serialized_value, **untyped options) -> untyped
+
+    def migrate: (untyped _key, untyped _options) -> untyped
+
+    def del: (*untyped args) -> untyped
+
+    def unlink: (*untyped args) -> untyped
+
+    def exists: (*untyped args) -> untyped
+
+    def exists?: (*untyped args) -> (true | false)
+
+    def keys: (?::String glob) -> untyped
+
+    def move: (untyped key, untyped db) -> untyped
+
+    def copy: (untyped source, untyped destination, **untyped options) -> untyped
+
+    def randomkey: () -> String?
+
+    def rename: (untyped old_name, untyped new_name) -> untyped
+
+    def renamenx: (untyped old_name, untyped new_name) -> untyped
+
+    def sort: (untyped key, **untyped options) -> untyped
+
+    def sort_ro: (untyped key, **untyped options) -> untyped
+
+    def type: (untyped key) -> untyped
+
+    def decr: (untyped key) -> untyped
+
+    def decrby: (untyped key, untyped decrement) -> untyped
+
+    def incr: (untyped key) -> untyped
+
+    def incrby: (untyped key, untyped increment) -> untyped
+
+    def incrbyfloat: (untyped key, untyped increment) -> untyped
+
+    def increx: (untyped key, **untyped options) -> untyped
+
+    def set: (untyped key, untyped value, **untyped options) -> untyped
+
+    def setex: (untyped key, untyped ttl, untyped value) -> untyped
+
+    def psetex: (untyped key, untyped ttl, untyped value) -> untyped
+
+    def setnx: (untyped key, untyped value) -> untyped
+
+    def mset: (*untyped) -> untyped
+
+    def mapped_mset: (untyped _hash) -> untyped
+
+    def msetnx: (*untyped) -> untyped
+
+    def mapped_msetnx: (untyped _hash) -> untyped
+
+    def get: (untyped key) -> String?
+
+    def getdel: (untyped key) -> String?
+
+    def getex: (untyped key, **untyped options) -> String?
+
+    def delex: (untyped key, **untyped options) -> untyped
+
+    def digest: (untyped key) -> untyped
+
+    def json_set: (untyped key, untyped path, untyped value, **untyped options) -> untyped
+
+    def json_get: (untyped key, *untyped paths, **untyped options) -> untyped
+
+    def json_mset: (*untyped) -> untyped
+
+    def json_mget: (*untyped keys, untyped path, **untyped options) -> untyped
+
+    def json_del: (untyped key, ?untyped? path) -> untyped
+
+    def json_forget: (untyped key, ?untyped? path) -> untyped
+
+    def json_clear: (untyped key, ?untyped? path) -> untyped
+
+    def json_merge: (untyped key, untyped path, untyped value, **untyped options) -> untyped
+
+    def json_arrappend: (untyped key, untyped path, *untyped values, **untyped options) -> untyped
+
+    def json_arrindex: (untyped key, untyped path, untyped value, **untyped options) -> untyped
+
+    def json_arrinsert: (untyped key, untyped path, untyped index, *untyped values, **untyped options) -> untyped
+
+    def json_arrlen: (untyped key, ?untyped? path) -> untyped
+
+    def json_arrpop: (untyped key, ?untyped? path, ?untyped? index, **untyped options) -> untyped
+
+    def json_arrtrim: (untyped key, untyped path, untyped start, untyped stop) -> untyped
+
+    def json_numincrby: (untyped key, untyped path, untyped number) -> untyped
+
+    def json_type: (untyped key, ?untyped? path) -> untyped
+
+    def json_objkeys: (untyped key, ?untyped? path) -> untyped
+
+    def json_objlen: (untyped key, ?untyped? path) -> untyped
+
+    def json_strlen: (untyped key, ?untyped? path) -> untyped
+
+    def json_strappend: (untyped key, untyped path, untyped value, **untyped options) -> untyped
+
+    def json_toggle: (untyped key, untyped path) -> untyped
+
+    def json_debug_memory: (untyped key, ?untyped? path) -> untyped
+
+    def mget: (*untyped keys) -> untyped
+
+    def mapped_mget: (*untyped keys) -> untyped
+
+    def setrange: (untyped key, untyped offset, untyped value) -> untyped
+
+    def getrange: (untyped key, untyped start, untyped stop) -> String
+
+    def setbit: (untyped key, untyped offset, untyped value) -> untyped
+
+    def getbit: (untyped key, untyped offset) -> untyped
+
+    def append: (untyped key, untyped value) -> untyped
+
+    def bitcount: (untyped key, ?::Integer start, ?::Integer stop, ?scale: untyped?) -> untyped
+
+    def bitop: (untyped operation, untyped destkey, *untyped keys) -> untyped
+
+    def bitpos: (untyped key, untyped bit, ?untyped? start, ?untyped? stop, ?scale: untyped?) -> untyped
+
+    def bitrangeintarray: (untyped key, untyped start, untyped stop, ?scale: untyped?, ?limit: untyped?, ?zeros: bool) -> untyped
+
+    def getset: (untyped key, untyped value) -> String?
+
+    def strlen: (untyped key) -> untyped
+
+    def lcs: (untyped key1, untyped key2, **untyped options) -> untyped
+
+    def []: (untyped key) -> untyped
+
+    def []=: (untyped key, untyped value) -> untyped
+
+    def llen: (untyped key) -> untyped
+
+    def lmove: (untyped source, untyped destination, untyped where_source, untyped where_destination) -> untyped
+
+    def lmovem: (untyped source, untyped destination, untyped where_source, untyped where_destination, ?count: untyped?, ?exactly: untyped?, ?order: untyped?) -> untyped
+
+    def blmove: (untyped source, untyped destination, untyped where_source, untyped where_destination, ?timeout: ::Integer) -> untyped
+
+    def blmovem: (untyped source, untyped destination, untyped where_source, untyped where_destination, ?timeout: ::Integer, ?count: untyped?, ?exactly: untyped?, ?order: untyped?) -> untyped
+
+    def lpush: (untyped key, untyped value) -> untyped
+
+    def lpushx: (untyped key, untyped value) -> untyped
+
+    def rpush: (untyped key, untyped value) -> untyped
+
+    def rpushx: (untyped key, untyped value) -> untyped
+
+    def lpop: (untyped key, ?untyped? count) -> untyped
+
+    def rpop: (untyped key, ?untyped? count) -> untyped
+
+    def rpoplpush: (untyped source, untyped destination) -> untyped
+
+    def _bpop: (untyped cmd, untyped args) -> untyped
+
+    def blpop: (*untyped args) -> untyped
+
+    def bzpopmax: (*untyped args) -> untyped
+
+    def bzpopmin: (*untyped args) -> untyped
+
+    def brpop: (*untyped args) -> untyped
+
+    def brpoplpush: (untyped source, untyped destination, **untyped options) -> untyped
+
+    def lindex: (untyped key, untyped index) -> String?
+
+    def linsert: (untyped key, untyped where, untyped pivot, untyped value) -> untyped
+
+    def lrange: (untyped key, untyped start, untyped stop) -> untyped
+
+    def lrem: (untyped key, untyped count, untyped value) -> untyped
+
+    def lset: (untyped key, untyped index, untyped value) -> untyped
+
+    def ltrim: (untyped key, untyped start, untyped stop) -> untyped
+
+    def blmpop: (untyped timeout, *untyped keys, ?modifier: ::String, ?count: untyped?) -> untyped
+
+    def lmpop: (*untyped keys, ?modifier: ::String, ?count: untyped?) -> untyped
+
+    def scard: (untyped key) -> untyped
+
+    def sadd: (untyped key, *untyped members) -> untyped
+
+    def sadd?: (untyped key, *untyped members) -> bool
+
+    def saddex: (untyped key, *untyped members, ?mnx: untyped?, ?mxx: untyped?, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?keepttl: bool) -> untyped
+
+    def srem: (untyped key, *untyped members) -> untyped
+
+    def srem?: (untyped key, *untyped members) -> bool
+
+    def spop: (untyped key, ?untyped? count) -> untyped
+
+    def srandmember: (untyped key, ?untyped? count) -> untyped
+
+    def smove: (untyped source, untyped destination, untyped member) -> untyped
+
+    def sismember: (untyped key, untyped member) -> untyped
+
+    def smismember: (untyped key, *untyped members) -> untyped
+
+    def sexpire: (untyped key, untyped ttl, *untyped members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> untyped
+
+    def spexpire: (untyped key, untyped ttl, *untyped members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> untyped
+
+    def sexpireat: (untyped key, untyped unix_time_seconds, *untyped members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> untyped
+
+    def spexpireat: (untyped key, untyped unix_time_milliseconds, *untyped members, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> untyped
+
+    def sttl: (untyped key, *untyped members) -> untyped
+
+    def spttl: (untyped key, *untyped members) -> untyped
+
+    def sexpiretime: (untyped key, *untyped members) -> untyped
+
+    def spexpiretime: (untyped key, *untyped members) -> untyped
+
+    def spersist: (untyped key, *untyped members) -> untyped
+
+    def smembers: (untyped key) -> untyped
+
+    def sscan: (untyped key, untyped cursor, **untyped options) -> untyped
+
+    def sscan_each: (untyped key, **untyped options) { (?) -> untyped } -> untyped
+
+    def sdiff: (*untyped keys) -> untyped
+
+    def sdiffstore: (untyped destination, *untyped keys) -> untyped
+
+    def sdiffcard: (*untyped keys, ?limit: untyped?) -> untyped
+
+    def sinter: (*untyped keys) -> untyped
+
+    def sintercard: (*untyped keys, ?limit: untyped?) -> untyped
+
+    def sinterstore: (untyped destination, *untyped keys) -> untyped
+
+    def sunion: (*untyped keys) -> untyped
+
+    def sunionstore: (untyped destination, *untyped keys) -> untyped
+
+    def sunioncard: (*untyped keys, ?approx: bool, ?limit: untyped?) -> untyped
+
+    def zcard: (untyped key) -> untyped
+
+    def zadd: (untyped key, *untyped args) -> untyped
+
+    def zincrby: (untyped key, untyped increment, untyped member) -> untyped
+
+    def zrem: (untyped key, untyped member) -> untyped
+
+    def zscore: (untyped key, untyped member) -> Float?
+
+    def zrandmember: (untyped key, ?untyped? count, **untyped options) -> untyped
+
+    def zmscore: (untyped key, *untyped members) -> untyped
+
+    def bzmpop: (untyped timeout, *untyped keys, ?modifier: ::String, ?count: untyped?) -> untyped
+
+    def zmpop: (*untyped keys, ?modifier: ::String, ?count: untyped?) -> untyped
+
+    def zmove: (untyped source, untyped destination, **untyped options) -> untyped
+
+    def bzmove: (untyped source, untyped destination, **untyped options) -> untyped
+
+    def zmovemember: (untyped source, untyped destination, untyped members, **untyped options) -> untyped
+
+    def zrange: (untyped key, untyped start, untyped stop, **untyped options) -> untyped
+
+    def zrangestore: (untyped dest_key, untyped src_key, untyped start, untyped stop, **untyped options) -> untyped
+
+    def zrevrange: (untyped key, untyped start, untyped stop, **untyped options) -> untyped
+
+    def zrank: (untyped key, untyped member, **untyped options) -> untyped
+
+    def zrevrank: (untyped key, untyped member, **untyped options) -> untyped
+
+    def zremrangebyrank: (untyped key, untyped start, untyped stop) -> untyped
+
+    def zrangebyscore: (untyped key, untyped min, untyped max, **untyped options) -> untyped
+
+    def zrevrangebyscore: (untyped key, untyped max, untyped min, **untyped options) -> untyped
+
+    def zremrangebyscore: (untyped key, untyped min, untyped max) -> untyped
+
+    def zcount: (untyped key, untyped min, untyped max) -> untyped
+
+    def zinter: (*untyped keys, **untyped options) -> untyped
+
+    def zintercard: (*untyped keys, ?limit: untyped?) -> untyped
+
+    def zinterstore: (untyped destination, *untyped keys, **untyped options) -> untyped
+
+    def zunion: (*untyped keys, **untyped options) -> untyped
+
+    def zunionstore: (untyped destination, *untyped keys, **untyped options) -> untyped
+
+    def zdiff: (*untyped keys, **untyped options) -> untyped
+
+    def zdiffstore: (untyped destination, *untyped keys, **untyped options) -> untyped
+
+    def hlen: (untyped key) -> untyped
+
+    def hset: (untyped key, *untyped attrs) -> untyped
+
+    def hsetnx: (untyped key, untyped field, untyped value) -> untyped
+
+    def hmset: (untyped key, *untyped attrs) -> untyped
+
+    def mapped_hmset: (untyped key, untyped hash) -> untyped
+
+    def hget: (untyped key, untyped field) -> String?
+
+    def hmget: (untyped key, *untyped fields) -> untyped
+
+    def mapped_hmget: (untyped key, *untyped fields) -> untyped
+
+    def hrandfield: (untyped key, ?untyped? count, **untyped options) -> untyped
+
+    def hdel: (untyped key, *untyped fields) -> untyped
+
+    def hgetdel: (untyped key, *untyped fields) -> untyped
+
+    def hgetex: (untyped key, *untyped fields, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?persist: bool) -> untyped
+
+    def hsetex: (untyped key, *untyped attrs, ?fnx: untyped?, ?fxx: untyped?, ?ex: untyped?, ?px: untyped?, ?exat: untyped?, ?pxat: untyped?, ?keepttl: bool) -> untyped
+
+    def hexists: (untyped key, untyped field) -> untyped
+
+    def hincrby: (untyped key, untyped field, untyped increment) -> untyped
+
+    def hincrbyfloat: (untyped key, untyped field, untyped increment) -> untyped
+
+    def hkeys: (untyped key) -> untyped
+
+    def hvals: (untyped key) -> untyped
+
+    def hgetall: (untyped key) -> untyped
+
+    def hexpire: (String key, Integer ttl, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+    def httl: (untyped key, *untyped fields) -> untyped
+
+    def hscan: (untyped key, untyped cursor, **untyped options) -> untyped
+
+    def hscan_each: (untyped key, **untyped options) { (?) -> untyped } -> untyped
+
+    def hstrlen: (untyped key, untyped field) -> untyped
+
+    def hpexpire: (untyped key, untyped ttl, *untyped fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> untyped
+
+    def hpttl: (untyped key, *untyped fields) -> untyped
+
+    def hexpireat: (String key, Integer unix_time_seconds, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+    def hpexpireat: (String key, Integer unix_time_milliseconds, *Array[String] fields, ?nx: untyped?, ?xx: untyped?, ?gt: untyped?, ?lt: untyped?) -> Array[Integer]
+
+    def hexpiretime: (String key, *Array[String] fields) -> Array[Integer]
+
+    def hpexpiretime: (String key, *Array[String] fields) -> Array[Integer]
+
+    def hpersist: (String key, *Array[String] fields) -> Array[Integer]
+
+    def himport_prepare: (untyped fieldset_name, *untyped fields) -> untyped
+
+    def himport_set: (untyped key, untyped fieldset_name, *untyped values) -> untyped
+
+    def himport_discard: (untyped fieldset_name) -> untyped
+
+    def himport_discard_all: () -> untyped
+
+    def geoadd: (untyped key, *untyped member, **untyped options) -> untyped
+
+    def geohash: (untyped key, untyped member) -> untyped
+
+    def geopos: (untyped key, untyped member) -> Array[::Redis::geo_coordinates?]
+
+    def geodist: (untyped key, untyped member1, untyped member2, ?::String unit) -> untyped
+
+    def georadius: (*untyped args, **untyped geoptions) -> (::Redis::geo_search_reply | Integer)
+
+    def georadiusbymember: (*untyped args, **untyped geoptions) -> (::Redis::geo_search_reply | Integer)
+
+    def geosearch: (untyped key, **untyped options) -> ::Redis::geo_search_reply
+
+    def geosearchstore: (untyped destination, untyped source, **untyped options) -> untyped
+
+    def publish: (untyped channel, untyped message) -> untyped
+
+    def subscribed?: () -> bool
+
+    def subscribe: (untyped channel, *untyped channels) { (?) -> untyped } -> untyped
+
+    def unsubscribe: (*untyped channels) -> untyped
+
+    def psubscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+    def punsubscribe: (*untyped channels) -> untyped
+
+    def watch: (*untyped keys) { (?) -> untyped } -> untyped
+
+    def unwatch: () -> untyped
+
+    def pipelined: () -> untyped
+
+    def multi: () { (?) -> untyped } -> untyped
+
+    def exec: () -> untyped
+
+    def discard: () -> untyped
+
+    def script: (untyped subcommand, *untyped args) -> untyped
+
+    def function: (untyped subcommand, *untyped args, **untyped options) -> untyped
+
+    def vadd: (untyped key, untyped vector, untyped element, **untyped options) -> untyped
+
+    def vcard: (untyped key) -> untyped
+
+    def vdim: (untyped key) -> untyped
+
+    def vemb: (untyped key, untyped element, **untyped options) -> untyped
+
+    def vsetattr: (untyped key, untyped element, untyped attributes) -> untyped
+
+    def vgetattr: (untyped key, untyped element, **untyped options) -> untyped
+
+    def vsim: (untyped key, **untyped options) -> untyped
+
+    def vrem: (untyped key, untyped element) -> untyped
+
+    def vismember: (untyped key, untyped element) -> untyped
+
+    def vlinks: (untyped key, untyped element, **untyped options) -> untyped
+
+    def vinfo: (untyped key) -> untyped
+
+    def vrandmember: (untyped key, ?untyped? count) -> untyped
+
+    def vrange: (untyped key, untyped start, untyped stop, ?untyped? count) -> untyped
+
+    def arset: (untyped key, untyped index, *untyped values) -> untyped
+
+    def arget: (untyped key, untyped index) -> untyped
+
+    def armset: (untyped key, *untyped pairs) -> untyped
+
+    def armget: (untyped key, *untyped indices) -> untyped
+
+    def argetrange: (untyped key, untyped start, untyped stop) -> untyped
+
+    def arlen: (untyped key) -> untyped
+
+    def arcount: (untyped key) -> untyped
+
+    def ardel: (untyped key, *untyped indices) -> untyped
+
+    def ardelrange: (untyped key, *untyped ranges) -> untyped
+
+    def arinsert: (untyped key, *untyped values) -> untyped
+
+    def arseek: (untyped key, untyped index) -> untyped
+
+    def arnext: (untyped key) -> untyped
+
+    def arlastitems: (untyped key, untyped count, ?rev: bool) -> untyped
+
+    def arring: (untyped key, untyped size, *untyped values) -> untyped
+
+    def arscan: (untyped key, untyped start, untyped stop, ?limit: untyped?) -> untyped
+
+    def argrep: (untyped key, untyped start, untyped stop, **untyped options) -> untyped
+
+    def arop: (untyped key, untyped start, untyped stop, untyped operation, ?value: untyped?) -> untyped
+
+    def arinfo: (untyped key, ?full: bool) -> untyped
+
+    def bless_get: (untyped key) -> untyped
+
+    def bless_set: (untyped key, untyped flag) -> untyped
+
+    def bless_clear: (untyped key, untyped flag) -> untyped
+
+    def bless_scan: (untyped _cursor, untyped _flag, **untyped _options) -> untyped
+
+    def bless_scan_each: (untyped flag, **untyped options) ?{ (?) -> untyped } -> untyped
+
+    def pfadd: (untyped key, untyped member) -> untyped
+
+    def pfcount: (*untyped keys) -> untyped
+
+    def pfmerge: (untyped dest_key, *untyped source_key) -> untyped
+
+    def _eval: (untyped cmd, untyped args) -> untyped
+
+    def eval: (*untyped args) -> untyped
+
+    def evalsha: (*untyped args) -> untyped
+
+    def fcall: (*untyped args) -> untyped
+
+    def fcall_ro: (*untyped args) -> untyped
+
+    def inspect: () -> ::String
+
+    def dup: () -> untyped
+
+    def on_each_node: (untyped command, *untyped args) -> untyped
+
+    def node_index_for: (untyped key) -> untyped
+
+    def key_tag: (untyped key) -> untyped
+
+    def transaction_key: () -> untyped
+
+    def release_watch_key: (untyped key) -> untyped
+
+    def unwatch_after_error: (untyped key) -> untyped
+
+    def sort_keys: (untyped key, untyped options) -> untyped
+
+    def ensure_same_node: (untyped command, untyped keys) { (untyped) -> untyped } -> untyped
+  end
+end
+
+class Redis
+  class BaseError < StandardError
+  end
+
+  class ProtocolError < BaseError
+    def initialize: (untyped reply_type) -> void
+  end
+
+  class CommandError < BaseError
+  end
+
+  class PermissionError < CommandError
+  end
+
+  class WrongTypeError < CommandError
+  end
+
+  class OutOfMemoryError < CommandError
+  end
+
+  class NoScriptError < CommandError
+  end
+
+  class BaseConnectionError < BaseError
+  end
+
+  class CannotConnectError < BaseConnectionError
+  end
+
+  class ConnectionError < BaseConnectionError
+  end
+
+  class TimeoutError < BaseConnectionError
+  end
+
+  class InheritedError < BaseConnectionError
+  end
+
+  class ReadOnlyError < BaseConnectionError
+  end
+
+  class InvalidClientOptionError < BaseError
+  end
+
+  class SubscriptionError < BaseError
+  end
+end
+
+class Redis
+  class HashRing
+    @replicas: untyped
+
+    @ring: untyped
+
+    @nodes: untyped
+
+    @sorted_keys: untyped
+
+    POINTS_PER_SERVER: 160
+
+    attr_reader ring: untyped
+
+    attr_reader sorted_keys: untyped
+
+    attr_reader replicas: untyped
+
+    attr_reader nodes: untyped
+
+    def initialize: (?untyped nodes, ?untyped replicas) -> void
+
+    def add_node: (untyped node) -> untyped
+
+    def remove_node: (untyped node) -> untyped
+
+    def get_node: (untyped key) -> untyped
+
+    def iter_nodes: (untyped key) { (untyped) -> untyped } -> (::Array[nil] | untyped)
+
+    private
+
+    def hash_for: (untyped key) -> untyped
+
+    def server_hash_for: (untyped key) -> untyped
+
+    def binary_search: (untyped ary, untyped value) -> untyped
+  end
+end
+
+class Redis
+  module KeyspaceNotifications
+    class ParseError < BaseError
+      @channel: untyped
+
+      @payload: untyped
+
+      attr_reader channel: untyped
+
+      attr_reader payload: untyped
+
+      def initialize: (untyped message, ?channel: untyped?, ?payload: untyped?) -> void
+    end
+  end
+
+  def keyspace_notifications: (?error_handler: untyped?, ?reconnect_attempts: untyped) -> KeyspaceNotifications::Manager
+end
+
+class Redis
+  module KeyspaceNotifications
+    module Channels
+      FAMILIES: { keyspace: "__keyspace@", keyevent: "__keyevent@", subkeyspace: "__subkeyspace@", subkeyevent: "__subkeyevent@", subkeyspaceitem: "__subkeyspaceitem@", subkeyspaceevent: "__subkeyspaceevent@" }
+
+      def self?.keyspace: (untyped key, ?db: ::Integer) -> String
+
+      def self?.keyevent: (untyped event, ?db: ::Integer) -> String
+
+      def self?.subkeyspace: (untyped key, ?db: ::Integer) -> String
+
+      def self?.subkeyevent: (untyped event, ?db: ::Integer) -> String
+
+      def self?.subkeyspaceitem: (untyped key, untyped subkey, ?db: ::Integer) -> String
+
+      def self?.subkeyspaceevent: (untyped event, untyped key, ?db: ::Integer) -> String
+
+      def self?.glob_escape: (untyped value) -> String
+
+      def self?.build: (untyped family, untyped db, untyped suffix) -> untyped
+
+      def self?.validate_db!: (untyped db) -> (nil | untyped)
+    end
+  end
+end
+
+class Redis
+  module KeyspaceNotifications
+    class Manager
+      @redis: untyped
+
+      @error_handler: untyped
+
+      @reconnect_attempts: untyped
+
+      @handlers: untyped
+
+      @confirmed: untyped
+
+      @confirm_seq: untyped
+
+      @pending_acks: untyped
+
+      @default_handler: untyped
+
+      @reconnect_handler: untyped
+
+      @lock: untyped
+
+      @cond: untyped
+
+      @thread: untyped
+
+      @listener_error: untyped
+
+      @listener_error_epoch: untyped
+
+      @reconnect_now: untyped
+
+      @removing: untyped
+
+      @unvalidated: untyped
+
+      @probe_inflight: untyped
+
+      @opening_pending: untyped
+
+      @opening_seq: untyped
+
+      @establishing: untyped
+
+      @rejected_wait: untyped
+
+      @probe_replay: untyped
+
+      @resume_reconnecting: untyped
+
+      @issue_seq: untyped
+
+      @inflight_waits: untyped
+
+      @session_seq: untyped
+
+      @closing: untyped
+
+      @closed: untyped
+
+      DEFAULT_CLOSE_TIMEOUT: 2
+
+      Registration: untyped
+
+      DEFAULT_RECONNECT_ATTEMPTS: ::Array[::Float | 1 | 2 | 4 | 8 | 16 | 30]
+
+      SUBSCRIBE_ACK_TIMEOUT: 5
+
+      def initialize: (redis: untyped, ?error_handler: untyped?, ?reconnect_attempts: untyped) -> void
+
+      def subscribe: (*untyped patterns, ?handler: untyped?) { (?) -> untyped } -> (nil | untyped)
+
+      def unsubscribe: (*untyped patterns) -> nil
+
+      def subscribe_keyspace: (?::String key, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def subscribe_keyevent: (?::String event, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def subscribe_subkeyspace: (?::String key, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def subscribe_subkeyevent: (?::String event, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def subscribe_subkeyspaceitem: (untyped key, ?::String subkey, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def subscribe_subkeyspaceevent: (?::String event, ?::String key, ?db: ::Integer) { (?) -> untyped } -> untyped
+
+      def on_notification: () { (?) -> untyped } -> nil
+
+      def on_error: () { (?) -> untyped } -> nil
+
+      def on_reconnect: () { (?) -> untyped } -> nil
+
+      def patterns: () -> Array[String]
+
+      def registered_patterns: () -> Array[String]
+
+      def subscribed?: () -> bool
+
+      def closed?: () -> bool
+
+      def close: (?timeout: untyped) -> nil
+
+      alias stop close
+
+      private
+
+      def listening?: () -> bool
+
+      def listener_thread?: () -> bool
+
+      def interruptible_backoff: (untyped delay) -> (true | false)
+
+      def restart_dead_listener: () -> (nil | untyped)
+
+      def start_listener: (untyped patterns) -> untyped
+
+      def run_listener: (untyped patterns, ?reconnecting: bool) -> untyped
+
+      def listen: (untyped patterns, untyped reconnected) -> untyped
+
+      def dispatch: (untyped pattern, untyped channel, untyped payload) -> untyped
+
+      def wait_for_confirmation: (untyped patterns, untyped installed, untyped issue_seq, untyped stale_confirmations, untyped entry_epoch) -> nil
+
+      def reissue_unconfirmed: (untyped patterns, untyped installed, untyped issue_seq, untyped stale_confirmations) -> untyped
+
+      def confirmed_or_replaced?: (untyped pattern, untyped installed, untyped stale_confirmations) -> bool
+
+      def fresh_confirmation?: (untyped pattern, untyped stale_confirmations) -> bool
+
+      def wait_for_removal: (untyped patterns, untyped owned) -> nil
+
+      def punsubscribe_quietly: (untyped patterns) -> (false | untyped)
+
+      def psubscribe_quietly: (untyped patterns, ?untyped? batch_seq) -> (false | untyped)
+
+      def track_pending_acks: (untyped patterns, ?untyped? batch_seq) -> untyped
+
+      def track_opening_acks: (untyped patterns) -> untyped
+
+      def mark_probes: (untyped patterns) -> untyped
+
+      def issue_probes: (untyped patterns) -> untyped
+
+      def write_to_session: (untyped verb, untyped patterns) -> untyped
+
+      def rollback_registration: (untyped previous, untyped installed) -> (nil | untyped)
+
+      def revert_subscription: (untyped pattern) -> untyped
+
+      def fire_reconnect: () -> untyped
+
+      def report_error: (untyped error) -> untyped
+
+      def force_close_redis: () -> untyped
+
+      def translate_error: (untyped error) -> untyped
+    end
+  end
+end
+
+class Redis
+  module KeyspaceNotifications
+    class Notification
+      @family: untyped
+
+      @db: untyped
+
+      @event: untyped
+
+      @key: untyped
+
+      @subkeys: untyped
+
+      @channel: untyped
+
+      @payload: untyped
+
+      @pattern: untyped
+
+      FAMILIES: ::Array[:keyspace | :keyevent | :subkeyspace | :subkeyevent | :subkeyspaceitem | :subkeyspaceevent]
+
+      attr_reader family: untyped
+
+      attr_reader db: untyped
+
+      attr_reader event: untyped
+
+      attr_reader key: untyped
+
+      attr_reader subkeys: untyped
+
+      attr_reader channel: untyped
+
+      attr_reader payload: untyped
+
+      attr_reader pattern: untyped
+
+      def initialize: (family: untyped, db: untyped, event: untyped, key: untyped, channel: untyped, payload: untyped, ?subkeys: untyped, ?pattern: untyped?) -> void
+
+      def subkey: () -> (String | nil)
+
+      def subkey_family?: () -> bool
+
+      def to_h: () -> { family: untyped, db: untyped, event: untyped, key: untyped, subkeys: untyped, channel: untyped, payload: untyped, pattern: untyped }
+
+      def ==: (untyped other) -> bool
+
+      alias eql? ==
+
+      def hash: () -> Integer
+
+      private
+
+      def frozen_copy: (untyped value) -> untyped
+    end
+  end
+end
+
+class Redis
+  module KeyspaceNotifications
+    module Parser
+      HEADER: ::Regexp
+
+      COMMA: 44
+
+      PIPE: 124
+
+      def self?.parse: (untyped channel, untyped payload, ?pattern: untyped?) -> (nil | untyped)
+
+      def self?.parse_keyspace: (untyped rest, untyped payload, untyped _channel) -> ::Array[untyped | ::Array[untyped]]
+
+      def self?.parse_keyevent: (untyped rest, untyped payload, untyped _channel) -> ::Array[untyped | ::Array[untyped]]
+
+      def self?.parse_subkeyspace: (untyped rest, untyped payload, untyped channel) -> ::Array[untyped]
+
+      def self?.parse_subkeyevent: (untyped rest, untyped payload, untyped channel) -> ::Array[untyped]
+
+      def self?.parse_subkeyspaceitem: (untyped rest, untyped payload, untyped channel) -> ::Array[untyped | ::Array[untyped]]
+
+      def self?.parse_subkeyspaceevent: (untyped rest, untyped payload, untyped channel) -> ::Array[untyped]
+
+      def self?.read_length_prefixed: (untyped buf, untyped pos, untyped channel) -> ::Array[untyped]
+
+      def self?.parse_subkey_list: (untyped buf, untyped pos, untyped channel) -> untyped
+
+      def self?.error: (untyped message, untyped channel, untyped payload) -> untyped
+    end
+  end
+end
+
+class Redis
+  module LibIdentity
+    MARKER: "redis-rb_v"
+
+    LIB_NAME: "redis-rb"
+
+    SEPARATOR: ";"
+
+    OWN_INFO: ::String
+
+    OWN_PREFIX: ::String
+
+    INVALID_CHARS: ::Regexp
+
+    def self.driver_info: (?untyped? downstream) -> untyped
+
+    def self.ours?: (untyped info) -> bool
+
+    def self.setinfo_commands: (untyped info) -> ::Array[::Array["CLIENT" | "SETINFO" | "LIB-NAME" | untyped] | ::Array["CLIENT" | "SETINFO" | "LIB-VER" | untyped]]
+
+    private
+
+    def self.combine: (untyped downstream) -> untyped
+
+    def self.lib_name: (untyped info) -> untyped
+
+    public
+
+    def connection_prelude: () -> untyped
+  end
+end
+
+class Redis
+  class PipelinedConnection
+    @pipeline: untyped
+
+    @client: untyped
+
+    @futures: untyped
+
+    @exception: untyped
+
+    attr_accessor db: untyped
+
+    def initialize: (untyped pipeline, ?untyped futures, ?client: untyped, ?exception: bool) -> void
+
+    include Commands
+
+    def pipelined: () { (untyped) -> untyped } -> untyped
+
+    def multi: () { (untyped) -> untyped } -> untyped
+
+    private
+
+    def synchronize: () { (untyped) -> untyped } -> untyped
+
+    def send_command: (untyped command) { (?) -> untyped } -> untyped
+
+    def send_blocking_command: (untyped command, untyped timeout) { (?) -> untyped } -> untyped
+  end
+
+  class MultiConnection < PipelinedConnection
+    def multi: () -> untyped
+
+    private
+
+    def send_blocking_command: (untyped command, untyped _timeout) { (?) -> untyped } -> untyped
+  end
+
+  class FutureNotReady < RuntimeError
+    def initialize: () -> void
+
+    def exception: (*untyped) -> untyped
+  end
+
+  class Future < BasicObject
+    @command: untyped
+
+    @object: untyped
+
+    @coerce: untyped
+
+    @exception: untyped
+
+    FutureNotReady: untyped
+
+    def initialize: (untyped command, untyped coerce, untyped exception) -> void
+
+    def inspect: () -> ::String
+
+    def _set: (untyped object) -> untyped
+
+    def _set_unless_error: (untyped object) -> (untyped | nil)
+
+    def value: () -> untyped
+
+    def is_a?: (untyped other) -> bool
+
+    def class: () -> untyped
+  end
+
+  class MultiFuture < Future
+    @futures: untyped
+
+    @command: untyped
+
+    @object: untyped
+
+    def initialize: (untyped futures) -> void
+
+    def _set: (untyped replies) -> untyped
+  end
+end
+
+class Redis
+  class SubscribedClient
+    @client: untyped
+
+    @write_monitor: untyped
+
+    @pending_writes: untyped
+
+    @pending_writes_lock: untyped
+
+    @closed: untyped
+
+    READ_SLICE: ::Float
+
+    def initialize: (untyped client) -> void
+
+    def call_v: (untyped command) -> untyped
+
+    def subscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+    def subscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+    def psubscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+    def psubscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+    def ssubscribe: (*untyped channels) { (?) -> untyped } -> untyped
+
+    def ssubscribe_with_timeout: (untyped timeout, *untyped channels) { (?) -> untyped } -> untyped
+
+    def unsubscribe: (*untyped channels) -> untyped
+
+    def punsubscribe: (*untyped channels) -> untyped
+
+    def sunsubscribe: (*untyped channels) -> untyped
+
+    def close: () -> nil
+
+    def subscription: (untyped start, untyped stop, untyped channels, untyped block, ?::Integer timeout) -> untyped
+
+    def next_event: (untyped timeout) -> (nil | untyped | untyped)
+
+    def guarded_read: (untyped slice) -> untyped
+
+    def writer_priority_wait: () -> untyped
+  end
+
+  class Subscription
+    @callbacks: untyped
+
+    attr_reader callbacks: untyped
+
+    def initialize: () { (untyped) -> untyped } -> void
+
+    def subscribe: () { (?) -> untyped } -> untyped
+
+    def unsubscribe: () { (?) -> untyped } -> untyped
+
+    def message: () { (?) -> untyped } -> untyped
+
+    def psubscribe: () { (?) -> untyped } -> untyped
+
+    def punsubscribe: () { (?) -> untyped } -> untyped
+
+    def pmessage: () { (?) -> untyped } -> untyped
+
+    def ssubscribe: () { (?) -> untyped } -> untyped
+
+    def sunsubscribe: () { (?) -> untyped } -> untyped
+
+    def smessage: () { (?) -> untyped } -> untyped
+  end
+end
+
+class Redis
+  VERSION: "6.1.0"
+end
+
+class Redis
+  module XXH3
+    MASK64: untyped
+
+    MASK32: 4294967295
+
+    PRIME32_1: 2654435761
+
+    PRIME32_2: 2246822519
+
+    PRIME32_3: 3266489917
+
+    PRIME64_1: 11400714785074694791
+
+    PRIME64_2: 14029467366897019727
+
+    PRIME64_3: 1609587929392839161
+
+    PRIME64_4: 9650029242287828579
+
+    PRIME64_5: 2870177450012600261
+
+    PRIME_MX1: 1609587791953885689
+
+    PRIME_MX2: 11507291218515648293
+
+    SECRET: untyped
+
+    STRIPE_LEN: 64
+
+    SECRET_CONSUME_RATE: 8
+
+    SECRET_SIZE_MIN: 136
+
+    MIDSIZE_MAX: 240
+
+    MIDSIZE_STARTOFFSET: 3
+
+    MIDSIZE_LASTOFFSET: 17
+
+    SECRET_LASTACC_START: 7
+
+    SECRET_MERGEACCS_START: 11
+
+    INIT_ACC: ::Array[untyped]
+
+    IMPLEMENTATION_CONSTANTS: ::Array[:MASK64 | :MASK32 | :PRIME32_1 | :PRIME32_2 | :PRIME32_3 | :PRIME64_1 | :PRIME64_2 | :PRIME64_3 | :PRIME64_4 | :PRIME64_5 | :PRIME_MX1 | :PRIME_MX2 | :SECRET | :STRIPE_LEN | :SECRET_CONSUME_RATE | :SECRET_SIZE_MIN | :MIDSIZE_MAX | :MIDSIZE_STARTOFFSET | :MIDSIZE_LASTOFFSET | :SECRET_LASTACC_START | :SECRET_MERGEACCS_START | :INIT_ACC]
+
+    def self.hexdigest: (untyped value) -> String
+
+    private
+
+    def self.hash64: (untyped input) -> untyped
+
+    def self.read_le32: (untyped str, untyped offset) -> untyped
+
+    def self.read_le64: (untyped str, untyped offset) -> untyped
+
+    def self.rotl64: (untyped x, untyped r) -> untyped
+
+    def self.swap64: (untyped x) -> untyped
+
+    def self.mul128_fold64: (untyped lhs, untyped rhs) -> untyped
+
+    def self.xorshift64: (untyped v, untyped shift) -> untyped
+
+    def self.avalanche: (untyped h64) -> untyped
+
+    def self.avalanche64: (untyped h) -> untyped
+
+    def self.rrmxmx: (untyped h64, untyped len) -> untyped
+
+    def self.len_0to16_64b: (untyped input, untyped len) -> untyped
+
+    def self.len_1to3_64b: (untyped input, untyped len) -> untyped
+
+    def self.len_4to8_64b: (untyped input, untyped len) -> untyped
+
+    def self.len_9to16_64b: (untyped input, untyped len) -> untyped
+
+    def self.mix16b: (untyped input, untyped input_off, untyped secret_off) -> untyped
+
+    def self.len_17to128_64b: (untyped input, untyped len) -> untyped
+
+    def self.len_129to240_64b: (untyped input, untyped len) -> untyped
+
+    def self.hash_long_64b: (untyped input, untyped len) -> untyped
+
+    def self.hash_long_internal_loop: (untyped acc, untyped input, untyped len) -> untyped
+
+    def self.accumulate: (untyped acc, untyped input, untyped input_off, untyped nb_stripes) -> untyped
+
+    def self.accumulate_512: (untyped acc, untyped input, untyped input_off, untyped secret_off) -> untyped
+
+    def self.scramble_acc: (untyped acc, untyped secret_off) -> untyped
+
+    def self.finalize_long_64b: (untyped acc, untyped len) -> untyped
+
+    def self.merge_accs: (untyped acc, untyped secret_off, untyped start) -> untyped
+  end
+end
