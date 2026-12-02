@@ -29,14 +29,24 @@ describe "generated signature coverage" do
   it "declares protocol-dependent geospatial replies and the new command families" do
     _(@signature).must_include("type geo_coordinates = [String | Float, String | Float]")
     _(@signature).must_match(/def geopos: .* -> Array\[::Redis::geo_coordinates\?\]$/)
-    _(@signature).must_match(/def geosearch: .* -> ::Redis::geo_search_reply$/)
     _(@signature).must_match(/def georadius: .* -> \(::Redis::geo_search_reply \| Integer\)$/)
-    _(@signature).must_match(/def ft_search: .* -> Search::SearchResult$/)
+    if CLIENT_VERSION >= Gem::Version.new("6.0")
+      _(@signature).must_match(/def geosearch: .* -> ::Redis::geo_search_reply$/)
+      _(@signature).must_match(/def ft_search: .* -> Search::SearchResult$/)
+    else
+      _(@signature).wont_include("def ft_search:")
+      _(@signature).wont_include("def geosearch:")
+    end
     if CLIENT_VERSION >= Gem::Version.new("6.1.0")
       _(@signature).must_match(/def sexpire: .* -> Array\[Integer\]$/)
     else
       _(@signature).wont_include("def sexpire:")
     end
+  end
+
+  it "reflects the client's NOSCRIPT exception class" do
+    declared = @signature.match?(/^\s*class NoScriptError\b/)
+    _(declared).must_equal(Redis.const_defined?(:NoScriptError, false))
   end
 
   it "keeps representative command returns precise" do

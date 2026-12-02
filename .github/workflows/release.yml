@@ -23,6 +23,8 @@ jobs:
           case "$GITHUB_REF_NAME" in
             v0.1.1) directory=compat/6.0 ;;
             v0.1.2) directory=compat/6.1.0 ;;
+            v0.1.3) directory=compat/5.4.0 ;;
+            v0.1.4) directory=compat/5.4.1 ;;
             *) directory=. ;;
           esac
           [[ "$GITHUB_REF_NAME" == "v$(< "$directory/VERSION")" ]]
