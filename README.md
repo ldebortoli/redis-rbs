@@ -9,7 +9,8 @@ The installed client determines which signatures you need.
 | `>= 6.1.1, < 6.2` | `0.2.0` |
 | `6.1.0` | `0.1.2` |
 | `>= 6.0.0, < 6.1` | `0.1.1` |
-| `>= 5.4.0, < 5.5` | `0.1.0` |
+| `5.4.1` | `0.1.4` |
+| `5.4.0` | `0.1.3` |
 
 The Redis 6 client defaults to RESP3. The signatures cover both types of geospatial reply when the protocol changes the return value. Availability of newer commands depends on the server version.
 
@@ -38,7 +39,7 @@ bundle exec rake build
 
 The coverage gate measures the generator's lines, branches and methods. The shipped gem contains RBS declarations and no Ruby runtime code. The tests check all generated declarations against the source.
 
-Use the same commands from `compat/6.0` or `compat/6.1.0` to build and validate those packages with their own lockfiles. The release workflow selects the package that matches the version tag.
+Use the same commands from the matching directory under `compat/` to build and validate those packages with their own lockfiles. The release workflow selects the package that matches the version tag.
 
 Generated signatures are committed; consumers do not need the generator or network access.
 
